@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#0B0B0C">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' fill='none' stroke-width='26'%3E%3Ccircle cx='50' cy='50' r='34' stroke='%23fff'/%3E%3Ccircle cx='50' cy='50' r='34' stroke='%23FF6A13' stroke-dasharray='20 33.407' stroke-dashoffset='-16.7'/%3E%3C/svg%3E">
 <script>try { document.documentElement.dataset.c = localStorage.getItem('todoholic-cores') || 'ouro'; document.documentElement.dataset.t = localStorage.getItem('todoholic-claro') === '1' ? 'l' : 'd'; } catch (e) { Object.assign(document.documentElement.dataset, {c: 'ouro', t: 'd'}); }</script>
-<meta name="versao" content="202612290424">
+<meta name="versao" content="202612290439">
 <link rel="manifest" href="manifest.json"><link rel="icon" href="icones/icone-32.png"><link rel="apple-touch-icon" href="icones/icone-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="To Do Holic"><meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' blob:; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://*.scdn.co https://*.spotifycdn.com; connect-src 'self' https://jbuzkgpazspwekvzfqcv.supabase.co https://script.google.com https://script.googleusercontent.com https://accounts.spotify.com https://api.spotify.com; frame-src https://open.spotify.com; form-action 'none'; base-uri 'none'; object-src 'none'">
@@ -202,7 +202,7 @@ body:has(#zona:not([hidden])) #toast{display:none}body:has(#flip:not([hidden])) 
 .duplo{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:var(--e8)}.tamanhos{display:grid;grid-template-columns:1fr 1fr;gap:var(--e8)}.tamanhos .bt{min-height:60px;display:grid;align-content:center;line-height:1.2;padding-inline:var(--e8)}.tamanhos small{font-size:14px;font-weight:400}
 #som{position:fixed;z-index:6;left:var(--l);right:var(--l);bottom:calc(92px + var(--pe));display:flex;align-items:center;gap:var(--e4);min-height:64px;padding:var(--q);border:1px solid var(--fio);border-radius:var(--rd);background:var(--vidro);-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);box-shadow:var(--alta)}#som[hidden]{display:none}:root[data-som]{--barra:calc(168px + var(--pe))}:root[data-som=link]{--barra:calc(196px + var(--pe))}
 #som img{width:48px;height:48px;border-radius:4px;flex:none}#som .tx{flex:1;min-width:0;padding-left:var(--e8);display:grid}#som .tx *{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#som .tx small{color:var(--suave);font-size:13px}#som button{flex:none;width:44px;height:44px;display:grid;place-items:center;border-radius:22px;color:var(--tinta)}#som iframe{flex:1;min-width:0;width:100%;height:80px;border:0;border-radius:12px}
-#lp{list-style:none;margin:0;padding:0;display:grid}#lp button{width:100%;min-height:60px;display:flex;align-items:center;gap:var(--e12);text-align:left}#lp img,#lp .sem{width:48px;height:48px;flex:none;border-radius:4px;background:var(--tom);object-fit:cover}#lp span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.passo{margin:0;padding-left:20px;display:grid;gap:var(--e12)}.copiar{overflow-wrap:anywhere;font-size:15px;padding:var(--e8) var(--e12);border-radius:var(--rc);background:var(--campo);user-select:all}
+.larga{grid-column:1/-1;flex-basis:100%}#lp{list-style:none;margin:0;padding:0;display:grid}#lp button{width:100%;min-height:60px;display:flex;align-items:center;gap:var(--e12);text-align:left}#lp img,#lp .sem{width:48px;height:48px;flex:none;border-radius:4px;background:var(--tom);object-fit:cover}#lp span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.passo{margin:0;padding-left:20px;display:grid;gap:var(--e12)}.copiar{overflow-wrap:anywhere;font-size:15px;padding:var(--e8) var(--e12);border-radius:var(--rc);background:var(--campo);user-select:all}
 @media(min-width:820px) and (min-height:500px){.sobre.pode{display:grid;place-items:center;flex:none;width:52px;height:52px;border-radius:var(--ro);color:var(--suave);background:var(--moldura)}.sobre[aria-pressed=true]{background:var(--acao);color:var(--noacao)}
 :root[data-som],:root[data-som=link]{--barra:24px}#som{left:calc(var(--lado) + var(--e8));right:auto;width:200px;bottom:84px;flex-wrap:wrap;justify-content:center;border-radius:var(--ro);background:var(--folha);-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none}#som .tx{flex:1 0 100%}#som iframe{height:152px}}
 @media(min-width:820px) and (min-height:500px) and (max-height:599px){#som iframe{height:80px}}
@@ -272,7 +272,7 @@ const REAL = typeof google !== 'undefined' && google.script && google.script.run
 const PIP = !REAL && 'documentPictureInPicture' in window;
 let CHAVE = 'todoholic-dados'; // com conta, cada pessoa tem a própria gaveta neste aparelho
 const NUVEM = /*conta:inicio*/{"url": "https://jbuzkgpazspwekvzfqcv.supabase.co", "chave": "sb_publishable_ylCfCFdHIBlgRLEDXC2Igg_OP_AHPN3"}/*conta:fim*/; // o montar.py preenche com conta/conta.json; a chave é a pública
-const VERSAO = 7; // o montar.py preenche com versao.txt
+const VERSAO = 8; // o montar.py preenche com versao.txt
 const PALETAS = /*paletas:inicio*/{ouro: 'Preto e dourado', jardim: 'Jardim', mocha: 'Mocha', marinho: 'Marinho e areia', rose: 'Rosé e champanhe', lavanda: 'Lavanda', grafite: 'Grafite e taupe', roxo: 'Roxo', floresta: 'Floresta', ceu: 'Céu e laranja', neon: 'Grafite e rosa neon', teal: 'Petróleo e laranja', poente: 'Pôr do sol', uva: 'Uva e mel', oliva: 'Oliva e dourado', azul: 'Azul de sempre'}/*paletas:fim*/; // vem do cores.py
 const PADRAO = {agua: '1', de: '07:00', ate: '20:00', cada: '60', meta: '8', frasesLigadas: '1', som: '1', tema: 'escuro', corManha: 'ouro', corTarde: 'ouro', corNoite: 'ouro', copo: '200', flip: '1', citLigadas: '1',
   frases: '[{"hora":"09:00","texto":"Nenhum problema é maior que você."},{"hora":"15:00","texto":"Um passo de cada vez. Você dá conta."}]'};
@@ -862,7 +862,7 @@ const TELAS = {
     const rel = '<div class="icones"><button class="so" data-a="flip" aria-label="Relógio na tela inteira" title="Relógio na tela inteira"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="8" height="12" rx="1.5"/><rect x="13" y="6" width="8" height="12" rx="1.5"/><path d="M3 12h8M13 12h8"/></svg></button>' + (PIP ? '<button class="so" data-a="pip" aria-label="Relógio por cima de tudo" title="Relógio por cima de tudo">' + ico('sobre') + '</button>' : '') + '</div>';
     if (!on) return '<section class="cron"><div class="cab"><h2 class="tit">Quanto tempo?</h2>' + rel + '</div><div class="cartao mold"><div class="presets">' + [10, 2, 15, 25, 50].map(m => '<button class="bt ' + (m === 10 ? 'forte' : 'leve') + '" data-a="tempo" data-v="' + m + '" aria-label="' + m + ' minutos">' + m + (m === 10 ? ' min' : '') + '</button>').join('') + '</div><form id="livre"><input class="campo" name="m" type="number" inputmode="numeric" min="1" max="600" placeholder="Minutos" aria-label="Minutos" required><button class="bt leve">Começar</button></form></div></section>' + cartaoMusica();
     return '<section class="cron on mold"><div class="rel' + (r > 354e4 ? ' h' : '') + '" id="rel" role="timer">' + relogioG(r) + '</div><div class="barra"><div class="nivel" id="nivel" style="--n:' + nivel(r / t.total) + '"></div></div>' + (t.fim ? '' : '<p class="sub">Pausado</p>')
-      + (t.texto ? '<p class="o">' + esc(t.texto) + '</p>' : '') + '<div class="acoes"><button class="bt forte" data-a="pausa">' + (t.fim ? 'Pausar' : 'Continuar') + '</button><button class="bt leve" data-a="soma5">Mais 5 min</button><button class="bt txt" data-a="cancela">Encerrar</button></div>' + rel + '</section>' + cartaoMusica();
+      + (t.texto ? '<p class="o">' + esc(t.texto) + '</p>' : '') + '<div class="acoes"><button class="bt forte" data-a="pausa">' + (t.fim ? 'Pausar' : 'Continuar') + '</button><button class="bt leve" data-a="soma5">Mais 5 min</button><button class="bt txt" data-a="cancela">Encerrar</button>' + (APPLE && !NATIVO && t.fim ? '<button class="bt txt larga" data-a="ilha">Mostrar na Ilha Dinâmica</button>' : '') + '</div>' + rel + '</section>' + cartaoMusica();
   },
   agenda() {
     const h = hoje(), L = abertos().filter(x => x.data), dias = [...new Set(L.map(x => x.data < h ? h : x.data).concat(CEL.map(e => e.data).filter(d => d >= h)))].sort();
@@ -896,7 +896,7 @@ const TELAS = {
     return '<form id="ajustes">' + (novaVersao ? '<section class="ajuste mold" id="versaonova"><h2>Tem versão nova</h2>' + n('Baixe e abra o arquivo. O que você anotou continua aqui.') + bs(b('baixarapp', 'Baixar', 'forte')) + '</section>' : '')
       + (temConta() ? linha('conta', 'Conta', !CONTA ? 'Sem conta' : CONTA.velha ? 'Entre de novo' : recusadas.size ? avisoRecusa() : esc(CONTA.email), cartaoConta()) : '')
       + linha('avisos', 'Avisos', A.curto, avisos) + linha('ajagua', 'Água', cfg('agua') === '1' ? 'A cada ' + cada + ', das ' + esc(cfg('de')) + ' às ' + esc(cfg('ate')) : 'Desligada', agua)
-      + linha('ajcor', 'Aparência e som', (igual ? PALETAS[corDe('manha')] : 'Cores mudam durante o dia') + (cfg('som') === '1' ? ', com som' : ', sem som'), cor) + linha('ajdados', 'Dados e aparelhos', LIG ? 'Ligado à planilha' : 'Cópia e calendário', dados) + '</form>';
+      + linha('ajcor', 'Aparência e som', (igual ? PALETAS[corDe('manha')] : 'Cores mudam durante o dia') + (cfg('som') === '1' ? ', com som' : ', sem som'), cor + (PLAT === 'android' ? '<hr><h3>Widgets</h3><p class="nota">Ficam na Tela de Início e funcionam com o app fechado.</p>' + bs(...[['hoje', 'Água e tarefas'], ['agua', 'Só água'], ['relogio', 'Relógio e timer']].map(([v, t]) => '<button type="button" class="bt leve" data-a="widget" data-v="' + v + '">' + t + '</button>')) : '')) + linha('ajdados', 'Dados e aparelhos', LIG ? 'Ligado à planilha' : 'Cópia e calendário', dados) + '</form>';
   }
 };
 let coresAbertas = false, frasesAbertas = false, musicaAberta = false, ajAberto = ''; // qual linha de Ajustes está aberta
@@ -1028,7 +1028,7 @@ const ACOES = {
   ir: b => { porCfg('pausa', ''); usarChapeu(b.dataset.v, true); mudou(); },
   vertudo: () => { porCfg('pausa', ''); usarChapeu(jcfg('chapeu', {}).nome, false); mudou(); },
   travei: () => fecharFolha() || abrir('<h2 id="dlgt">Nenhum problema é maior que você.</h2><p>Solta o ar devagar. Não precisa resolver tudo agora, só o próximo pedacinho.</p><label class="f">Qual é o menor passo possível?<input name="p" maxlength="200" placeholder="Ex.: abrir o arquivo" autofocus></label><div class="pe"><button class="bt forte">Fazer por 2 minutos</button><button type="button" class="bt leve" data-a="fechar">Fechar</button></div>', r => comecar(2, r.p.trim())),
-  resp: b => responder(b.dataset.v), faixa: b => responderFaixa(b.dataset.v), pip: abrirPip, testar: () => { ligarSom(); avisar({tipo: 'teste', peso: 9, chave: 't', texto: 'Está funcionando. É assim que eu vou te chamar.'}); },
+  resp: b => responder(b.dataset.v), faixa: b => responderFaixa(b.dataset.v), pip: abrirPip, widget: porWidget, ilha, ilhapronta: () => { APA.ilha = 1; guardar('aparelho', APA); irIlha(); }, testar: () => { ligarSom(); avisar({tipo: 'teste', peso: 9, chave: 't', texto: 'Está funcionando. É assim que eu vou te chamar.'}); },
   permitir: () => Notification.requestPermission().then(p => { desenhar(); toast(p === 'granted' ? 'Avisos do sistema ligados.' : 'O navegador não liberou. Os avisos na tela continuam funcionando.'); }),
   ics: () => baixar('todoholic-avisos.ics', ics(), 'text/calendar'), exportar: () => baixar('todoholic-copia-' + hoje() + '.json', JSON.stringify(D), 'application/json'), importar: () => $('#arq').click()
 };
@@ -1294,18 +1294,41 @@ function proximosAvisos() {
   const ord = X => X.sort((a, b) => a.at - b.at), fixos = ord(L.filter(x => x.tipo === 'item' || x.tipo === 'timer')).slice(0, 40); // compromisso nunca perde a vaga para água ou frase
   return ord(fixos.concat(ord(L.filter(x => x.tipo !== 'item' && x.tipo !== 'timer')).slice(0, 60 - fixos.length)));
 }
+/* ---------- widgets do Android: a página manda o retrato do dia e recebe os toques ---------- */
+let retratoTela = '';
+function espelhar() {
+  if (PLAT !== 'android' || !pronto) return; const {fazer, marcados, foi} = deHoje(), p = pausa(), t = tm(), h = hoje(), em = p && p.fim > Date.now();
+  const depois = abertos().filter(x => x.data > h && x.data <= somaDia(h, 3)).sort((a, b) => (a.data + a.hora).localeCompare(b.data + b.hora));
+  const d = JSON.stringify({dia: h, ml: bebido(), meta: metaMl(), copo: copoMl(), fim: em ? p.fim : t.fim || 0, resta: em || t.fim ? 0 : t.resta || 0, pausa: !!em, texto: em ? '' : String(t.texto || '').slice(0, 80), itens: [...fazer, ...marcados, ...foi, ...depois].slice(0, 40).map(x => ({id: x.id, t: x.texto.slice(0, 120), d: x.data, h: x.hora || ''}))});
+  if (d === retratoTela) return; retratoTela = d; nat('Tela', 'guardar', {dados: d}).catch(() => { retratoTela = ''; });
+}
+async function lerToques() { // cada toque vale para o dia em que foi dado, mesmo que o app só abra depois
+  if (PLAT !== 'android' || !pronto) return; let L = []; try { L = JSON.parse((await nat('Tela', 'toques')).lista) || []; } catch (e) { return; } if (!L.length) return;
+  L.forEach(t => {
+    if (t.a === 'bebi' && t.ml > 0 && t.ml <= 5000) { if (t.dia === hoje()) { beber(1, t.ml); porCfg('ultimaAgua', t.at); } else if (/^\d{4}-\d\d-\d\d$/.test(t.dia)) { const id = t.dia + minhaAgua().slice(10), x = D.Agua.find(y => y.id === id), G = x ? golesDe(x) : []; G.push(t.ml); por('Agua', {id, copos: String(G.length), ml: G.join(','), excluido: ''}); } }
+    if (t.a === 'feito') { const x = item(t.id); if (x && !x.feito && !x.excluido && x.data === t.data) concluir(x.id); }
+  });
+  retratoTela = ''; espelhar(); atualizar();
+}
+async function porWidget(b) { try { const r = await nat('Tela', 'fixar', {qual: b.dataset.v}); if (!r.ok) toast('Segure o dedo na Tela de Início, toque em Widgets e procure To Do Holic.'); } catch (e) { toast('Este app precisa ser atualizado para ter widgets.'); } }
+/* iPhone: site não alcança a Ilha Dinâmica, mas o timer do próprio iPhone sim. Um atalho com o nome "To Do Holic" recebe os minutos e liga esse timer */
+const irIlha = () => { fecharFolha(); location.href = 'shortcuts://run-shortcut?name=To%20Do%20Holic&input=text&text=' + Math.max(1, Math.round(restaTm() / 6e4)); };
+function ilha() {
+  if (APA.ilha) return irIlha();
+  abrir('<h2 id="dlgt" tabindex="-1" autofocus>Timer na Ilha Dinâmica</h2><p>Quem mostra é o timer do iPhone. Crie um atalho, uma vez só:</p><ol class="passo"><li>Abra o app Atalhos e toque em +.</li><li>Procure a ação Iniciar Timer e adicione.</li><li>No lugar do número, escolha Entrada do Atalho. Deixe em minutos.</li><li>Dê o nome To Do Holic e toque em OK.</li></ol><div class="acoes"><button type="button" class="bt forte" data-a="ilhapronta">Já criei, mostrar agora</button><button type="button" class="bt leve" data-a="fechar">Depois</button></div>');
+}
+const AVISO = {agua: ['agua', '💧 Água'], item: ['compromisso', '⏰ Compromisso'], timer: ['timer', '⏳ Timer'], frase: ['frase', '💬 Para você'], citacao: ['frase', '💬 Para você']}; // o relógio de pulso mostra o título: dá para saber o que é sem ler tudo
 async function agendarLembretes() {
-  if (!NATIVO || !pronto || !APA.lembretes) return;
+  espelhar(); if (!NATIVO || !pronto || !APA.lembretes) return;
   try {
     const P = await nat('LocalNotifications', 'getPending'); if (P.notifications.length) await nat('LocalNotifications', 'cancel', {notifications: P.notifications.map(n => ({id: n.id}))});
-    const L = proximosAvisos().map((a, i) => ({id: i + 1, title: 'To Do Holic', body: a.texto, channelId: 'avisos', actionTypeId: a.tipo === 'agua' ? 'agua' : '', extra: {tipo: a.tipo}, schedule: {at: new Date(a.at) /* Date, não texto: o iPhone ignora texto e avisaria tudo na hora */, allowWhileIdle: true}}));
+    const L = proximosAvisos().map((a, i) => ({id: i + 1, title: AVISO[a.tipo][1], body: a.texto, channelId: AVISO[a.tipo][0], smallIcon: 'ic_aviso', actionTypeId: a.tipo === 'agua' ? 'agua' : '', extra: {tipo: a.tipo}, schedule: {at: new Date(a.at) /* Date, não texto: o iPhone ignora texto e avisaria tudo na hora */, allowWhileIdle: true}}));
     if (L.length) await nat('LocalNotifications', 'schedule', {notifications: L});
   } catch (e) { console.warn('lembretes', e); }
 }
 async function ligarLembretes() {
   try {
     const r = await nat('LocalNotifications', 'requestPermissions'); if (r.display !== 'granted') return toast('Sem permissão. Dá para liberar nos Ajustes do celular.');
-    if (PLAT === 'android') await nat('LocalNotifications', 'createChannel', {id: 'avisos', name: 'Lembretes', description: 'Água, compromissos, timer e frases', importance: 5, vibration: true});
     APA.lembretes = 1; guardar('aparelho', APA); await agendarLembretes(); atualizarAjustes(); toast('Pronto. Eu chamo você mesmo com o app fechado.');
   } catch (e) { toast('Não consegui ligar os lembretes.'); }
 }
@@ -1367,13 +1390,14 @@ function comecarFora() {
   if (NATIVO) {
     nat('LocalNotifications', 'registerActionTypes', {types: [{id: 'agua', actions: [{id: 'bebi', title: 'Bebi'}]}]}).catch(() => {});
     Capacitor.addListener('LocalNotifications', 'localNotificationActionPerformed', e => { if (e.actionId === 'bebi') beber(1); });
+    if (PLAT === 'android') { Capacitor.addListener('Tela', 'toque', lerToques); lerToques(); nat('LocalNotifications', 'deleteChannel', {id: 'avisos'}).catch(() => {}); }
     lerAgenda(); agendarLembretes(); verVersao();
   }
   if (SITE && /[?&]state=/.test(location.search)) { const u = location.href; history.replaceState(null, '', location.pathname); voltarDoSpotify(u); }
   if (NATIVO) { const volta = e => { if (e && String(e.url).startsWith(voltaSpo())) voltarDoSpotify(e.url); }; Capacitor.addListener('App', 'appUrlOpen', volta); nat('App', 'getLaunchUrl').then(volta).catch(() => {}); }
   sincConta(); setInterval(() => { if (!document.hidden) sincConta(); }, 60000); addEventListener('online', sincConta); document.addEventListener('visibilitychange', () => { if (!document.hidden) sincConta(); });
   sincronizar(); setInterval(() => { if (!document.hidden) sincronizar(); }, 60000);
-  document.addEventListener('visibilitychange', () => { if (document.hidden) { if (NATIVO) agendarLembretes(); } else { sincronizar(); if (NATIVO) lerAgenda(); } });
+  document.addEventListener('visibilitychange', () => { if (document.hidden) { if (NATIVO) agendarLembretes(); } else { lerToques(); sincronizar(); if (NATIVO) lerAgenda(); } });
   addEventListener('online', sincronizar);
 }
 
