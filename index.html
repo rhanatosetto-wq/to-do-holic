@@ -7,6 +7,7 @@
 <meta name="theme-color" content="#0B0B0C">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' fill='none' stroke-width='26'%3E%3Ccircle cx='50' cy='50' r='34' stroke='%23fff'/%3E%3Ccircle cx='50' cy='50' r='34' stroke='%23FF6A13' stroke-dasharray='20 33.407' stroke-dashoffset='-16.7'/%3E%3C/svg%3E">
 <script>try { document.documentElement.dataset.c = localStorage.getItem('todoholic-cores') || 'ouro'; document.documentElement.dataset.t = localStorage.getItem('todoholic-claro') === '1' ? 'l' : 'd'; } catch (e) { Object.assign(document.documentElement.dataset, {c: 'ouro', t: 'd'}); }</script>
+<meta name="versao" content="202612290410">
 <link rel="manifest" href="manifest.json"><link rel="icon" href="icones/icone-32.png"><link rel="apple-touch-icon" href="icones/icone-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="To Do Holic"><meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' blob:; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://*.scdn.co https://*.spotifycdn.com; connect-src 'self' https://jbuzkgpazspwekvzfqcv.supabase.co https://script.google.com https://script.googleusercontent.com https://accounts.spotify.com https://api.spotify.com; frame-src https://open.spotify.com; form-action 'none'; base-uri 'none'; object-src 'none'">
@@ -1311,9 +1312,27 @@ async function verVersao() {
   if (!NATIVO || PLAT !== 'android') return; const v = lido('versao', {}); if (Date.now() - (v.vi || 0) > 864e5) try { const n = +(await (await fetch(PAGINA + 'versao.json', {cache: 'no-store'})).json()).apk; if (n > 0) guardar('versao', Object.assign(v, {vi: Date.now(), n})); } catch (e) {} // sem internet, vê amanhã
   if (!(v.n > VERSAO)) return; novaVersao = v.n; if (v.disse !== v.n) { guardar('versao', Object.assign(v, {disse: v.n})); toast('Tem versão nova do app.', 'Baixar', ACOES.baixarapp); } if (aba === 'ajustes') atualizarAjustes();
 }
+/* ---------- o site salvo na Tela de Início se atualiza sozinho (mesma regra dos catálogos) ----------
+   Ao abrir ou voltar, compara a versão desta página com a que está no ar e recarrega. Nunca com algo em uso: fica para a próxima volta. */
+function manterEmDia() {
+  const m = $('meta[name=versao]'), V = m ? +m.content : 0; if (!V) return; let mexeu = false, vez = 0;
+  ['pointerdown', 'keydown', 'wheel'].forEach(n => addEventListener(n, () => { mexeu = true; }, {passive: true, capture: true}));
+  const usando = () => { const e = document.activeElement; return mexeu || document.hidden || alerta || pip || cheio || enviando || fila.length || tm().fim || $('#dlg').open || comFlip() || comZona() || capaAberta() && !$('#capa').classList.contains('saudacao') || $('#cap').value || e && /^(INPUT|TEXTAREA|SELECT)$/.test(e.tagName) || document.documentElement.dataset.som === 'link'; };
+  const confere = async () => {
+    if (Date.now() - vez < 6e4) return; vez = Date.now();
+    try {
+      const r = await fetch(location.pathname + '?conferir=' + vez, {cache: 'no-store'}); if (!r.ok) return; // o endereço diferente passa por cima da cópia guardada para abrir sem internet
+      const t = await r.text(), n = +(/<meta name="versao" content="(\d+)"/.exec(t) || [])[1] || 0; if (!(n > V) || sessionStorage.getItem('todoholic-tentou') === String(n)) return; // já tentou esta: não fica recarregando
+      if (usando()) { vez = 0; return; }
+      for (const k of await caches.keys()) if (/^todoholic-/.test(k) && k !== 'todoholic-ligacao') await (await caches.open(k)).put('./', new Response(t, {headers: {'Content-Type': 'text/html; charset=utf-8'}}));
+      if (usando()) { vez = 0; return; } sessionStorage.setItem('todoholic-tentou', n); location.reload();
+    } catch (e) {} // sem internet: tenta na próxima
+  }, voltou = () => { mexeu = false; confere(); };
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) voltou(); }); addEventListener('pageshow', e => { if (e.persisted) voltou(); }); confere();
+}
 function comecarFora() {
   if (SITE) {
-    navigator.serviceWorker.register('sw.js').then(() => { guardarNoSw(); if (LIG && APA.push && Notification.permission === 'granted') assinarPush().catch(() => {}); }).catch(() => {});
+    manterEmDia(); navigator.serviceWorker.register('sw.js').then(() => { guardarNoSw(); if (LIG && APA.push && Notification.permission === 'granted') assinarPush().catch(() => {}); }).catch(() => {});
     navigator.serviceWorker.addEventListener('message', e => { if (e.data && e.data.bebi) beber(1); });
   }
   if (location.hash === '#bebi') { history.replaceState(null, '', location.pathname); beber(1); }
