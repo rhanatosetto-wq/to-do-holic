@@ -113,7 +113,7 @@ main{display:grid;align-content:start;gap:var(--e16);padding:var(--e8) var(--l) 
 .bt[aria-busy=true]{pointer-events:none}.bt[aria-busy=true]::before{content:"";width:18px;height:18px;flex:none;border-radius:50%;border:2.5px solid currentColor;border-right-color:transparent;animation:gira .7s linear infinite}@keyframes gira{to{transform:rotate(1turn)}}[aria-invalid=true]{border-color:var(--aro)!important;box-shadow:0 0 0 1px var(--aro)}.erro{font-weight:600}.erro:empty{display:none}
 .it{flex:1;min-width:0;display:flex;align-items:center;gap:var(--e8);padding:var(--e8) 0;min-height:64px;border-radius:var(--rc)}.it span{flex:1;min-width:0;overflow-wrap:anywhere;white-space:pre-line}.it small{display:block;color:var(--suave);font-size:14px}.it b{font-weight:600;font-variant-numeric:tabular-nums}
 .nota{color:var(--suave);font-size:14px}.vazio{color:var(--suave)}.vazio.mold{padding:var(--p)}
-.lema{font-weight:500;color:var(--suave);text-wrap:balance;overflow-wrap:anywhere;padding:var(--e8) calc(var(--q) + var(--p))}
+.foi p{padding:0 var(--e12) var(--e12);font-weight:600;overflow-wrap:anywhere}.foi small{display:block;font-weight:400;color:var(--suave);font-size:15px}.foi .acoes .bt{flex:1 1 0}
 /* tempo e água são nível: a mesma cor, borda reta */
 .copos,.cron.on{position:relative;isolation:isolate;overflow:hidden;background:var(--copo)}
 .nivel{position:absolute;z-index:-1;inset:0;background:var(--agua);transform-origin:bottom;transform:scaleY(var(--n));transition:transform .4s}
@@ -152,7 +152,7 @@ summary{list-style:none;display:flex;justify-content:space-between;align-items:c
 :is(#alerta,.pip):is(.timer,.agua){background:var(--c6);color:var(--c1);--pb:var(--c1);--pt:var(--c6);--veu:rgba(var(--c3r),.38);--ps:rgba(var(--c1r),.12)}.pip.agua{background:var(--c5)}
 #alerta>div{width:100%;max-width:480px;margin:auto;height:100%;display:grid;grid-template-rows:1fr auto;gap:var(--e24)}#altx{align-self:center}#alerta p{font-size:32px;line-height:1.2;font-weight:700;letter-spacing:-.02em;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:7;overflow:hidden;overflow-wrap:anywhere}#altx b{display:block;font-size:72px;line-height:1.1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
 #alerta .acoes{display:grid}#alerta .bt{min-height:56px}:is(#alerta,.pip.al) .bt{animation:segura .5s}:is(#alerta,.pip.al) .bt:not(.leve){background:linear-gradient(180deg,var(--veu),transparent 60%),var(--pb);color:var(--pt);box-shadow:var(--brilho)}:is(#alerta,.pip.al) .leve{background:var(--ps);color:inherit}
-#toast{position:fixed;z-index:26;left:var(--l);right:var(--l);bottom:var(--barra);margin:auto;max-width:460px;background:var(--toast);color:var(--notoast);border-radius:var(--rb);padding:var(--e4) var(--pa);display:flex;justify-content:space-between;align-items:center;gap:var(--e12);min-height:52px;box-shadow:var(--alta)}#toast:empty{display:none}#toast button{flex:none;font-weight:600;text-decoration:underline;min-height:44px;min-width:44px;white-space:nowrap}
+#toast{position:fixed;z-index:26;left:var(--l);right:var(--l);bottom:var(--barra);margin:auto;max-width:460px;background:var(--toast);color:var(--notoast);border-radius:var(--rb);padding:var(--e4) var(--pa);display:flex;justify-content:space-between;align-items:center;gap:var(--e12);min-height:52px;box-shadow:var(--alta)}#toast:empty{display:none}body:has(#toast:not(:empty)) main{--fx:60px}#toast button{flex:none;font-weight:600;text-decoration:underline;min-height:44px;min-width:44px;white-space:nowrap}
 .pip{height:100vh;padding:var(--e16);display:grid;gap:var(--e8);align-content:center;overflow:hidden;background:var(--bloco);color:var(--nobloco)}.pip .g{font-size:28px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.1}.pip .q{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pip .bt{min-height:44px;padding:0 var(--e16);font-size:15px}.pip:not(.al) .bt{background:var(--c4);color:var(--c1)}.pip .nota{color:var(--apoio)}.pip .t{font-size:20px;line-height:1.2;font-weight:700;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
 @media(max-width:819px),(max-height:499px){.captura:has(.campo:not(:placeholder-shown)){margin:0 -44px 0 -36px}.captura:has(.campo:not(:placeholder-shown))~.engre,.marca:has(~.captura .campo:not(:placeholder-shown)){visibility:hidden}
 #main::after{content:"";position:fixed;z-index:4;inset:auto 0 0;height:calc(100px + var(--pe));pointer-events:none;background:linear-gradient(transparent,var(--fundo) 80%)}}
@@ -350,8 +350,9 @@ function daFrente(x) { // Pessoal é tudo que não é Trabalho nem Faculdade; it
 }
 const escondido = x => !x.feito && x.data && x.data <= hoje() && !daFrente(x);
 let mais = false, outraId = '', trava = false; // trava: "Feito" recém-chegado ignora o segundo toque de um toque duplo
+const rotinaDeHoje = x => !!(x.hora && x.repete && x.data === hoje()); // o remédio das 8h é a coisa do dia ruim
 function leves(fazer) { // sem coluna de peso: primeiro a rotina, depois o texto mais curto
-  return fazer.filter(x => !x.hora).sort((a, b) => !!b.repete - !!a.repete || a.texto.length - b.texto.length || ordenar(a, b));
+  return fazer.filter(x => !x.hora || rotinaDeHoje(x)).sort((a, b) => rotinaDeHoje(b) - rotinaDeHoje(a) || !!b.repete - !!a.repete || a.texto.length - b.texto.length || ordenar(a, b));
 }
 const daVez = fazer => { const L = leves(fazer); return L.find(x => x.id === outraId) || L[0]; };
 function noCartao() { // o mesmo texto para o cartão e para a janelinha
@@ -361,8 +362,19 @@ function noCartao() { // o mesmo texto para o cartão e para a janelinha
   return anotacao() || (x ? x.texto : 'Nada pendente');
 }
 function deHoje() { // sem hora, ou com hora que já passou: vai para a fila de fazer
-  const h = hoje(), m = agoraMin(), L = abertos().filter(x => x.data && x.data <= h && daFrente(x)), marcado = x => x.data === h && x.hora && min(x.hora) > m;
-  return {fazer: L.filter(x => !marcado(x)).sort(ordenar), marcados: L.filter(marcado).sort((a, b) => min(a.hora) - min(b.hora))};
+  const h = hoje(), m = agoraMin(), L = abertos().filter(x => x.data && x.data <= h && daFrente(x)), marcado = x => x.data === h && x.hora && min(x.hora) > m, foi = x => x.hora && x.data < h;
+  const passou = x => x.data === h && x.hora && (x.repete || m - min(x.hora) <= 120) && (+x.ordem || 0) < new Date(x.data + 'T' + x.hora).getTime() ? 0 : 1; // a hora de hoje que passou vem na frente até a pessoa dizer "Agora não": rotina (remédio) o dia todo, o resto por 2 h
+  return {foi: L.filter(foi).sort((a, b) => (b.data + b.hora).localeCompare(a.data + a.hora)), fazer: L.filter(x => !marcado(x) && !foi(x)).sort((a, b) => passou(a) - passou(b) || (passou(a) ? 0 : min(a.hora) - min(b.hora)) || ordenar(a, b)), marcados: L.filter(marcado).sort((a, b) => min(a.hora) - min(b.hora))};
+}
+/* dias sem abrir: em vez da pilha, uma pergunta. O dia que vira sozinho não mexe na data de "atualizado", então ela conta a última vez de verdade */
+const velhas = () => deHoje().fazer.filter(x => x.data < hoje() && !x.repete), leveHoje = () => cfg('voltou') === hoje(), limite = () => leveHoje() ? Math.max(1, 3 - deHoje().marcados.length) : 4;
+function voltou() {
+  if (cfg('voltou').includes(hoje()) || velhas().length < 2) return false; const h = new Date(hoje() + 'T00:00').getTime(); let u = 0; for (const t of ['Itens', 'Agua', 'Config']) for (const x of D[t]) { const q = Date.parse(x.atualizado); if (q < h && q > u) u = q; }
+  return u > 0 && iso(new Date(u)) <= somaDia(hoje(), -3);
+}
+function arrumarVolta(comUma) { // nada se apaga: o resto espera em Ideias
+  const {fazer} = deHoje(), fica = comUma ? fazer[0] : null, V = velhas(), antes = V.map(x => ({id: x.id, data: x.data, hora: x.hora})); V.forEach(x => por('Itens', {id: x.id, data: x === fica ? hoje() : ''})); porCfg('voltou', hoje()); mais = false; mudou();
+  toast(comUma ? 'O resto está em Ideias.' : 'Está tudo em Ideias.', 'Desfazer', () => { antes.forEach(x => por('Itens', x)); porCfg('voltou', ''); mudou(); });
 }
 function proxima(x) { let d = x.data; do { d = somaDia(d, x.repete === 'semana' ? 7 : 1); } while (d <= hoje() || (x.repete === 'uteis' && [0, 6].includes(new Date(d + 'T12:00').getDay()))); return d; }
 function virarDia() { // repetida que ficou para trás passa para a ocorrência mais recente, para avisar hoje também
@@ -370,7 +382,7 @@ function virarDia() { // repetida que ficou para trás passa para a ocorrência 
 }
 function concluir(id) {
   const x = item(id); if (!x) return; const antes = Object.assign({}, x); if (tm().item === id) porCfg('timer', '');
-  if (semPilha() && !x.hora && x.data && x.data <= hoje()) porCfg('leve', JSON.stringify({dia: hoje(), fim: id})); // não empurra outra
+  if (semPilha() && (!x.hora || rotinaDeHoje(x)) && x.data && x.data <= hoje()) porCfg('leve', JSON.stringify({dia: hoje(), fim: id})); // não empurra outra
   if (x.repete && x.data) por('Itens', {id, data: proxima(x)}); else por('Itens', {id, feito: hoje()});
   toque(); desenhar(true); toast(x.repete ? 'Feito! Volta ' + rotulo(item(id).data).toLowerCase() + '.' : 'Feito! Uma a menos.', 'Desfazer', () => { por('Itens', {id, data: antes.data, feito: antes.feito || ''}); const l = semPilha(); if (l && l.fim === id) { outraId = id; porCfg('leve', JSON.stringify({dia: hoje()})); } desenhar(); });
 }
@@ -432,7 +444,7 @@ let gravado = '', visto = '';
 const periodo = () => { const h = new Date().getHours(); return h >= 5 && h < 12 ? 'manha' : h >= 12 && h < 18 ? 'tarde' : 'noite'; };
 const HORAS = {manha: 'corManha', tarde: 'corTarde', noite: 'corNoite'}, corDe = p => { const c = cfg(HORAS[p]); return Object.hasOwn(PALETAS, c) ? c : PADRAO[HORAS[p]]; };
 const oi = () => ({manha: 'Bom dia', tarde: 'Boa tarde', noite: 'Boa noite'})[periodo()];
-const retrato = () => { const L = deHoje(), w = proximaAgua(); return JSON.stringify([L.fazer.map(x => x.id), L.marcados.map(x => x.id), w && w <= Date.now() ? 1 : w, hoje(), frente(), !!pausa(), !!semPilha(), periodo(), celHoje().length]); };
+const retrato = () => { const L = deHoje(), w = proximaAgua(); return JSON.stringify([L.foi.map(x => x.id), L.fazer.map(x => x.id), L.marcados.map(x => x.id), w && w <= Date.now() ? 1 : w, hoje(), frente(), !!pausa(), !!semPilha(), periodo(), celHoje().length]); };
 let entrou = Date.now(); // água e frase só tomam a tela se a hora chegar com o app em uso; o que venceu antes fica no cartão
 const capaAberta = () => !$('#capa').hidden;
 let preso = 0, solto = [0, 0]; // quando timer, pausa ou citação seguraram a água, e até quando
@@ -776,15 +788,16 @@ function cartaoMusica() {
 const NAV = [['hoje', 'Hoje', '<circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/>'], ['ideias', 'Ideias', '<path d="M9 18h6M10 21h4M8 14a6 6 0 1 1 8 0c-1 1-1 2-1 4H9c0-2 0-3-1-4z"/>'], ['timer', 'Timer', '<circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/>'], ['agenda', 'Agenda', '<path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"/>'], ['citacoes', 'Citações', '<path d="M10 7H5v6h4c0 2-1 3-3 4M19 7h-5v6h4c0 2-1 3-3 4"/>']];
 const rotTimer = () => { const t = tm(); return t.fim || t.resta ? relogio(restaTm()) : 'Timer'; }; // com timer rodando, a barra mostra quanto falta
 const nomeTimer = () => rotTimer() === 'Timer' ? 'Timer' : 'Timer, faltam ' + rotTimer();
-const detalhe = x => [x.data && x.data < hoje() ? 'de ' + rotulo(x.data).toLowerCase() : '', REP[x.repete], x.lista].filter(Boolean).map(esc).join(' · ');
+const detalhe = x => [x.era ? 'Era para ' + (x.era < somaDia(hoje(), -6) ? '' : diaPassado(x.era) + ', ') + dataCurta(x.era) : '', x.data && x.data < hoje() ? 'de ' + diaPassado(x.data) : '', REP[x.repete], x.lista].filter(Boolean).map(esc).join(' · ');
 const linha = (x, extra = '') => '<li><button class="ck" data-a="feito" data-id="' + x.id + '" aria-label="Concluir: ' + esc(x.texto) + '"><i></i></button><button class="it" data-a="editar" data-id="' + x.id + '"><span>' + esc(x.texto) + (detalhe(x) ? '<small>' + detalhe(x) + '</small>' : '') + '</span>' + (x.hora ? '<b>' + esc(x.hora) + '</b>' : '') + '</button>' + extra + '</li>';
 const rotCont = () => (tm().fim ? 'Continuar' : 'Retomar') + ' · ' + relogio(restaTm());
 const TELAS = {
   hoje() {
-    const {fazer, marcados} = deHoje(), x = fazer[0], n = copos(), meta = metaMl(), tomei = bebido(), w = proximaAgua(), F = jcfg('frases', []), fr = F.length ? F[new Date().getDate() % F.length].texto : 'Nenhum problema é maior que você.';
-    const menu = '<button class="bt trocar" data-a="menu">Travei ou quero mudar</button>', p = pausa(), l = semPilha(), f = frente(), nota = anotacao();
+    const {fazer, marcados, foi} = deHoje(), x = fazer[0], n = copos(), meta = metaMl(), tomei = bebido(), w = proximaAgua();
+    const lim = limite(), menu = '<button class="bt trocar" data-a="menu">Travei ou quero mudar</button>', p = pausa(), l = semPilha(), f = frente(), nota = anotacao();
     const horas = L => L.length || celHoje().length ? '<section class="quadro"><h2>Com hora marcada</h2><ul class="lista horas">' + comCel(L, celHoje()) + '</ul></section>' : '';
     const todas = () => horas(fazer.filter(i => i.hora).concat(marcados).sort((a, b) => min(a.hora) - min(b.hora))); // fila escondida: hora que passou não some
+    const soProximo = () => { const c = celHoje(), a = marcados[0], b = c.filter(e => e.hora)[0]; return !a && !b ? '' : '<section class="quadro"><h2>Com hora marcada</h2><ul class="lista horas">' + (a && (!b || min(a.hora) <= min(b.hora)) ? comCel([a], []) : comCel([], [b])) + '</ul></section>'; }; // dia ruim: só o próximo, nada atrasado
     const comeca = (a, i, m) => { const t = tm(); return t.item === i && (t.fim || t.resta) ? '<button class="bt forte" data-a="continuar" data-id="' + i + '">' + rotCont() + '</button>' : '<button class="bt forte" data-a="' + a + '" data-id="' + i + '">Começar ' + m + ' min</button>'; };
     const topo = t => f ? '<div class="cab"><h2>' + t + ' · ' + f + '</h2><button class="bt txt" data-a="vertudo">Ver tudo</button></div>' : '<h2>' + oi() + '. ' + t + '</h2>';
     const titulo = t => '<div class="o' + (t.length > 80 ? ' longo' : '') + '">' + esc(t) + '</div>', card = (h, pe) => '<section class="agora"><div class="dentro">' + h + '</div>' + pe + '</section>';
@@ -798,21 +811,22 @@ const TELAS = {
       const v = daVez(fazer), sair = t => '<div class="cab"><h2>' + t + '</h2><button class="bt txt" data-a="normal">Voltar ao normal</button></div>';
       return card(l.fim ? sair('Sem pilha') + titulo('Feito. Por hoje já valeu.') + '<div class="acoes"><button class="bt leve" data-a="maisuma">Mais uma</button></div>'
         : v ? sair('Se der, só esta') + titulo(v.texto) + '<div class="acoes">' + comeca('curto', v.id, 2) + '<button class="bt leve" data-a="feito" data-id="' + v.id + '">Feito</button>' + (leves(fazer).length > 1 ? '<button class="bt leve" data-a="outra" data-id="' + v.id + '">Outra</button>' : '') + '</div>'
-        : sair('Sem pilha') + titulo('Nada pedindo você. Descansar também conta.'), menu) + todas();
+        : sair('Sem pilha') + titulo('Nada pedindo você. Descansar também conta.'), menu) + soProximo();
     }
-    const depois = nota ? todas() : horas(marcados)
-      + (fazer.length > 1 ? '<section class="quadro"><div class="cab"><h2>Depois disso</h2><button class="mini" data-a="novo" data-v="hoje">Adicionar</button></div><ul class="lista">' + fazer.slice(1, mais ? undefined : 4).map(i => linha(i)).join('') + '</ul>' + (!mais && fazer.length > 4 ? '<button class="mini" data-a="vermais">Ver mais ' + (fazer.length - 4) + '</button>' : '') + '</section>' : x ? '<section class="quadro"><button class="mini" data-a="novo" data-v="hoje">Adicionar para hoje</button></section>' : '');
+    if (voltou()) { const n = velhas().length; return card('<h2>' + oi() + '. Que bom que voltou</h2>' + titulo('Vamos com uma coisa só?') + '<p class="nota">Ficaram ' + n + ' coisas dos outros dias. Nada se perde.</p><div class="acoes"><button class="bt forte" data-a="voltauma">Começar por uma</button><button class="bt leve" data-a="voltadepois">Deixar para depois</button></div>', '<button class="bt trocar" data-a="voltatudo">Ver tudo</button>') + horas(marcados); }
+    const f1 = !leveHoje() && !nota && foi[0], pergunta = f1 ? '<section class="quadro foi"><h2>Foi?</h2><p>' + esc(f1.texto) + '<small>' + diaPassado(f1.data) + ', ' + esc(f1.hora) + '</small></p><div class="acoes"><button class="bt leve" data-a="foisim" data-id="' + f1.id + '">Sim</button><button class="bt leve" data-a="' + (f1.repete ? 'foipular' : 'foiremarcar') + '" data-id="' + f1.id + '">' + (f1.repete ? 'Fica para a próxima' : 'Remarcar') + '</button></div></section>' : '';
+    const depois = nota ? todas() : pergunta + horas(marcados)
+      + (fazer.length > 1 ? '<section class="quadro"><div class="cab"><h2>Depois disso</h2><button class="mini" data-a="novo" data-v="hoje">Adicionar</button></div><ul class="lista">' + fazer.slice(1, mais ? undefined : lim).map(i => linha(i)).join('') + '</ul>' + (!mais && fazer.length > lim ? '<button class="mini" data-a="vermais">Ver mais ' + (fazer.length - lim) + '</button>' : '') + '</section>' : x ? '<section class="quadro"><button class="mini" data-a="novo" data-v="hoje">Adicionar para hoje</button></section>' : '');
     return card((nota ? topo('Onde você parou') + titulo(nota) + '<div class="acoes"><button class="bt forte" data-a="retomar">Começar 2 min</button><button class="bt leve" data-a="retomei">Já retomei</button></div>'
         : x ? topo('Agora, só isto') + titulo(x.texto) + '<div class="acoes' + (trava ? ' trava' : '') + '">' + comeca('focar', x.id, 10) + '<button class="bt leve" data-a="feito" data-id="' + x.id + '">Feito</button>' + (fazer.length > 1 ? '<button class="bt leve" data-a="pular" data-id="' + x.id + '">Agora não</button>' : '') + '</div>'
         : (f ? topo('Agora, só isto') : '<h2>' + oi() + '</h2>') + titulo(f ? 'Nada de ' + f + ' por agora' : 'Tudo em dia por agora') + '<div class="acoes"><button class="bt forte" data-a="novo" data-v="hoje">Adicionar para hoje</button></div>'), menu)
       + '<div class="cols' + (depois ? ' dia1"><div class="cols">' + depois + '</div>' : '">')
-      + '<section class="quadro agua"><div class="copos"><div class="nivel" id="nagua" style="--n:' + nivel(tomei / meta) + '"></div><div><h2>' + ml(tomei) + ' <small>de ' + ml(meta) + ' de água</small></h2><p class="nota">' + (w ? (w <= Date.now() ? 'Está na hora do próximo.' : 'Próximo aviso às ' + hm(new Date(w).getHours() * 60 + new Date(w).getMinutes()) + '.') : semAgua()) + '</p></div></div><div class="pe-cartao"><button class="bt leve" data-a="beber">Bebi ' + ml(copoMl()) + '</button><button class="bt txt" data-a="outrocopo">Outro tamanho</button></div></section></div>'
-      + '<p class="lema">' + esc(fr) + '</p>';
+      + '<section class="quadro agua"><div class="copos"><div class="nivel" id="nagua" style="--n:' + nivel(tomei / meta) + '"></div><div><h2>' + ml(tomei) + ' <small>de ' + ml(meta) + ' de água</small></h2><p class="nota">' + (w ? (w <= Date.now() ? 'Está na hora do próximo.' : 'Próximo aviso às ' + hm(new Date(w).getHours() * 60 + new Date(w).getMinutes()) + '.') : semAgua()) + '</p></div></div><div class="pe-cartao"><button class="bt leve" data-a="beber">Bebi ' + ml(copoMl()) + '</button><button class="bt txt" data-a="outrocopo">Outro tamanho</button></div></section></div>';
   },
   ideias() {
     const L = abertos().filter(x => !x.data).sort((a, b) => a.id < b.id ? 1 : -1), G = [...new Set(L.map(x => x.lista).filter(Boolean))].sort(); if (filtro && !G.includes(filtro)) filtro = '';
     return '<section><div class="cab"><h2 class="tit">Ideias guardadas</h2></div>' + (G.length ? '<div class="filtros">' + ['', ...G].map(g => '<button data-a="filtro" data-v="' + esc(g) + '" aria-pressed="' + (g === filtro) + '">' + esc(g || 'Todas') + '</button>').join('') + '</div>' : '')
-      + (L.length ? '<ul class="lista mold">' + L.filter(x => !filtro || x.lista === filtro).map(x => { const q = sugere(x); return linha(x, '<button class="mini" data-a="' + (q ? 'marcar' : 'prahoje') + '" data-id="' + x.id + '">' + (q ? 'Pôr ' + nomeDia(q.data) : 'Fazer hoje') + '</button>'); }).join('') + '</ul>' : '<p class="vazio mold">Escreva no campo lá em cima o que vier na cabeça. Fica guardado aqui e você organiza depois.</p>') + '</section>';
+      + (L.length ? '<ul class="lista mold">' + L.filter(x => !filtro || x.lista === filtro).map(x => { const q = sugere(x), e = q ? null : entender(x.texto, new Date(x.atualizado)); return linha(e ? Object.assign({}, x, {era: e.data}) : x, '<button class="mini" data-a="' + (q ? 'marcar' : 'prahoje') + '" data-id="' + x.id + '">' + (q ? 'Pôr ' + nomeDia(q.data) : 'Fazer hoje') + '</button>'); }).join('') + '</ul>' : '<p class="vazio mold">Escreva no campo lá em cima o que vier na cabeça. Fica guardado aqui e você organiza depois.</p>') + '</section>';
   },
   timer() {
     const t = tm(), on = t.fim || t.resta, r = restaTm();
@@ -867,7 +881,7 @@ async function ocupar(b, espera, acao, pronto) { // o botão conta o que está a
   if (!b) return acao(); if (b.getAttribute('aria-busy') === 'true') return; const t = b.textContent, l = b.offsetWidth; b.style.minWidth = l + 'px'; b.setAttribute('aria-busy', 'true'); b.textContent = espera;
   try { await acao(); b.textContent = pronto || t; } catch (e) { b.textContent = t; throw e; } finally { b.removeAttribute('aria-busy'); if (pronto) setTimeout(() => { b.textContent = t; }, 2000); }
 }
-const caberNav = () => { const n = $('#nav'), pior = () => Math.min(1, ...[...n.querySelectorAll('span')].map(s => (s.parentNode.clientWidth - 2) / s.scrollWidth)); n.style.removeProperty('--nl'); const p = pior(); if (p < 1) n.style.setProperty('--nl', Math.floor(13 * p * 10) / 10 + 'px'); }; // letra grande no aparelho: o nome diminui até caber
+const caberNav = () => { const n = $('#nav'), pior = () => Math.min(1, ...[...n.querySelectorAll('span')].map(s => (s.parentNode.clientWidth - 6) / s.scrollWidth)); n.style.removeProperty('--nl'); const p = pior(); if (p < 1) n.style.setProperty('--nl', Math.floor(13 * p * 10) / 10 + 'px'); }; // letra grande no aparelho: o nome diminui até caber
 function desenhar(saiu) { // redesenhar não pode tirar o foco do lugar, apagar o que se digita nem rolar os filtros
   if (!pronto) return; pintarTema();
   const at = document.activeElement, dentro = at && at.dataset.a && at.closest('main,nav'), li = dentro && at.closest('li'), viz = li && (li.nextElementSibling || li.previousElementSibling), vizId = viz && viz.querySelector('.it').dataset.id;
@@ -929,8 +943,10 @@ const comCel = (L, C) => L.map(x => [min(x.hora), linha(x)]).concat(C.map(e => [
 
 /* ---------- toques ---------- */
 const ACOES = {
-  vermais: () => { const p = deHoje().fazer[4]; mais = true; desenhar(); const e = p && $('main .it[data-id="' + CSS.escape(p.id) + '"]'); if (e) e.focus({preventScroll: true}); },
+  vermais: () => { const p = deHoje().fazer[limite()]; mais = true; desenhar(); const e = p && $('main .it[data-id="' + CSS.escape(p.id) + '"]'); if (e) e.focus({preventScroll: true}); },
   aba: b => { aba = b.dataset.v; mais = false; desenhar(); bater(); scrollTo(0, 0); }, filtro: b => { filtro = b.dataset.v; desenhar(); }, recarregar: carregar,
+  voltauma: () => arrumarVolta(true), voltadepois: () => arrumarVolta(false), voltatudo: () => { porCfg('voltou', 'visto ' + hoje()); mudou(); },
+  foisim: b => concluir(b.dataset.id), foiremarcar: b => editar(Object.assign({}, item(b.dataset.id), {data: hoje()})), foipular: b => { const x = item(b.dataset.id), data = x.data; por('Itens', {id: x.id, data: proxima(x)}); desenhar(); toast('Volta ' + rotulo(item(x.id).data).toLowerCase() + '.', 'Desfazer', () => { por('Itens', {id: x.id, data}); desenhar(); }); },
   feito: b => concluir(b.dataset.id), editar: b => editar(item(b.dataset.id)), fechar: () => $('#dlg').close(),
   apagar: b => { const id = b.dataset.id; por('Itens', {id, excluido: '1'}); $('#dlg').close(); desenhar(); toast('Apagado.', 'Desfazer', () => { por('Itens', {id, excluido: ''}); desenhar(); }); },
   novo: b => editar({data: hoje(), lista: b.dataset.v === 'hoje' ? frente() : ''}, true), pular: b => { const id = b.dataset.id, ordem = item(id).ordem; por('Itens', {id, ordem: String(Date.now())}); desenhar(); toast('Foi para o fim da fila.', 'Desfazer', () => { por('Itens', {id, ordem}); desenhar(); }); },
@@ -986,12 +1002,13 @@ document.addEventListener('submit', e => {
   if (f.id === 'linkspo') { const u = lerLink(r.l.trim()); if (!u) return tremer($('#lspo'), /spotify\.link\//.test(r.l) ? 'Esse link curto não abre aqui. Cole o que começa com open.spotify.com.' : 'Cole o link que o Spotify dá em Compartilhar.', $('#errospo')); if (NATIVO) return abrirNoSpotify(u); SPO.link = u; guardarSpo(); $('#lspo').value = ''; pintarSom(); }
 });
 /* Só sugere; quem marca é a pessoa. Na dúvida, devolve null. */
+const diaPassado = d => d === somaDia(hoje(), -1) ? 'ontem' : d > somaDia(hoje(), -7) ? new Date(d + 'T12:00').toLocaleDateString('pt-BR', {weekday: 'long'}).replace('-feira', '') : dataCurta(d);
 const nomeDia = d => d === hoje() ? 'hoje' : d === somaDia(hoje(), 1) ? 'amanhã' : new Date(d + 'T12:00').toLocaleDateString('pt-BR', {weekday: 'long'}).replace('-feira', '');
 const dataCurta = d => d.slice(8) + '/' + d.slice(5, 7), sugere = x => { const q = entender(x.texto, new Date(x.atualizado)); return q && q.data >= hoje() ? q : null; };
 function marcar(id, q) { const a = item(id), antes = {id, data: a.data, hora: a.hora, ordem: a.ordem}; por('Itens', {id, data: q.data, hora: q.hora, ordem: String(Date.now())}); desenhar(); toast('Marcado: ' + nomeDia(q.data) + ', ' + dataCurta(q.data) + (q.hora ? ', ' + q.hora : '') + '.', 'Desfazer', () => { por('Itens', antes); desenhar(); }); }
 function entender(txt, agora = new Date()) {
   const s = txt.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''), dia = n => { const d = new Date(agora); d.setHours(12, 0, 0, 0); d.setDate(d.getDate() + n); return d; };
-  if (/\b(ontem|passad[oa]|tod[oa]s?|cada|semana que vem|mes que vem|proxim[oa]s? (semana|mes))\b|\b(segunda|terca|quarta|quinta|sexta|sabado|domingo)s\b|\d\/\d|\bdia \d|\b\d{1,2} de (jan|fev|mar|abr|mai|jun|jul|ago|set|out|nov|dez)|\bnao (deix|empurr|adi|faz|ir)\w*\b.*\b(amanha|hoje)\b/.test(s)) return null;
+  if (/\b(ontem|passad[oa]|tod[oa]s?|cada|semana que vem|mes que vem|proxim[oa]s? (semana|mes))\b|\b(segunda|terca|quarta|quinta|sexta|sabado|domingo)s\b|\d\/\d|\bdia \d+(?=\s*(?:\/|de\s+[a-z]))|\b\d{1,2} de (jan|fev|mar|abr|mai|jun|jul|ago|set|out|nov|dez)|\bnao (deix|empurr|adi|faz|ir)\w*\b.*\b(amanha|hoje)\b/.test(s)) return null;
   if (new Set(s.match(/\b(domingo|segunda|terca|quarta|quinta|sexta|sabado)\b/g)).size > 1) return null;
   let hora = '', resto = s;
   for (const m of s.matchAll(/(\b(?:por|durante|em|de|mais|umas|quase|so|ha|x)\s+)?(\bas\s+)?\b(\d{1,2})(?:\s?h(?:oras?)?(\d\d)?|:(\d\d))?\b(\s+(?:por|mais|menos)\b|\s+de\s+(?!manha|tarde|noite)|\s*\/)?(\s+(?:da|de)\s+(?:manha|tarde|noite))?/g)) {
@@ -1001,6 +1018,8 @@ function entender(txt, agora = new Date()) {
   if (!hora && /\b(ao|as) meio[- ]dia\b/.test(s)) hora = '12:00';
   const dias = new Set(), min = hora ? +hora.slice(0, 2) * 60 + +hora.slice(3) : -1, ja = agora.getHours() * 60 + agora.getMinutes();
   resto = resto.replace(/\bdepois de amanha\b/g, () => (dias.add(2), ' ')); if (/(?<!\bo )\bamanha\b/.test(resto)) dias.add(1); if (/\bhoje\b/.test(resto)) dias.add(0);
+  { const m = /\bdia (\d{1,2})(?=$|\s*[,.;!?#]|\s+(?:as|a|de manha|cedo|para|pra|no|na|com)\b)/.exec(resto); if (/\bdia \d/.test(resto) && !m) return null; // "dia 5" é o próximo dia 5
+    if (m) { const alvo = +m[1], d = dia(0); if (alvo < 1 || alvo > 31) return null; let n = 0; while (d.getDate() !== alvo || !n && min >= 0 && min <= ja) { d.setDate(d.getDate() + 1); if (++n > 62) return null; } dias.add(n); resto = resto.replace(m[0], ' '); } }
   const ORD = '(?!-feira)(?=\\s+(?:via|parte|vez|opcao|serie|temporada|fase|etapa|aula|prova|dose|tentativa|pessoa|edicao|mao|guerra|chance|chamada|lista|versao|feira)\\b)';
   ['domingo', 'segunda', 'terca', 'quarta', 'quinta', 'sexta', 'sabado'].forEach((n, i) => {
     const m = new RegExp('(^|\\s)(?:(na|no|nessa|nesta|essa|esta|ate|ate a|pra|para) )?' + n + '(-feira| feira)?(?=$|[\\s,.;!?])', '').exec(resto); if (!m || (!m[3] && new RegExp('\\b' + n + ORD).test(resto))) return;
