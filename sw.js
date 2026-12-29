@@ -1,5 +1,5 @@
 /* Deixa o To Do Holic abrir sem internet e recebe os avisos (push). A versão é trocada pelo montar.py. */
-const VERSAO = 'todoholic-da7200ad9a', LIGACAO = 'todoholic-ligacao';
+const VERSAO = 'todoholic-c058ecabe5', LIGACAO = 'todoholic-ligacao';
 const BASE = ['./', 'manifest.json', 'icones/icone-192.png', 'icones/icone-180.png'];
 self.addEventListener('install', e => e.waitUntil(caches.open(VERSAO).then(c => c.addAll(BASE)).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(L => Promise.all(L.filter(k => k.startsWith('todoholic-') && k !== VERSAO && k !== LIGACAO).map(k => caches.delete(k)))).then(() => self.clients.claim())));

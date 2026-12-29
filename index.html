@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#0B0B0C">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' fill='none' stroke-width='26'%3E%3Ccircle cx='50' cy='50' r='34' stroke='%23fff'/%3E%3Ccircle cx='50' cy='50' r='34' stroke='%23FF6A13' stroke-dasharray='20 33.407' stroke-dashoffset='-16.7'/%3E%3C/svg%3E">
 <script>try { document.documentElement.dataset.c = localStorage.getItem('todoholic-cores') || 'ouro'; document.documentElement.dataset.t = localStorage.getItem('todoholic-claro') === '1' ? 'l' : 'd'; } catch (e) { Object.assign(document.documentElement.dataset, {c: 'ouro', t: 'd'}); }</script>
-<meta name="versao" content="202612290439">
+<meta name="versao" content="202612290514">
 <link rel="manifest" href="manifest.json"><link rel="icon" href="icones/icone-32.png"><link rel="apple-touch-icon" href="icones/icone-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="To Do Holic"><meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' blob:; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://*.scdn.co https://*.spotifycdn.com; connect-src 'self' https://jbuzkgpazspwekvzfqcv.supabase.co https://script.google.com https://script.googleusercontent.com https://accounts.spotify.com https://api.spotify.com; frame-src https://open.spotify.com; form-action 'none'; base-uri 'none'; object-src 'none'">
@@ -272,7 +272,7 @@ const REAL = typeof google !== 'undefined' && google.script && google.script.run
 const PIP = !REAL && 'documentPictureInPicture' in window;
 let CHAVE = 'todoholic-dados'; // com conta, cada pessoa tem a própria gaveta neste aparelho
 const NUVEM = /*conta:inicio*/{"url": "https://jbuzkgpazspwekvzfqcv.supabase.co", "chave": "sb_publishable_ylCfCFdHIBlgRLEDXC2Igg_OP_AHPN3"}/*conta:fim*/; // o montar.py preenche com conta/conta.json; a chave é a pública
-const VERSAO = 8; // o montar.py preenche com versao.txt
+const VERSAO = 9; // o montar.py preenche com versao.txt
 const PALETAS = /*paletas:inicio*/{ouro: 'Preto e dourado', jardim: 'Jardim', mocha: 'Mocha', marinho: 'Marinho e areia', rose: 'Rosé e champanhe', lavanda: 'Lavanda', grafite: 'Grafite e taupe', roxo: 'Roxo', floresta: 'Floresta', ceu: 'Céu e laranja', neon: 'Grafite e rosa neon', teal: 'Petróleo e laranja', poente: 'Pôr do sol', uva: 'Uva e mel', oliva: 'Oliva e dourado', azul: 'Azul de sempre'}/*paletas:fim*/; // vem do cores.py
 const PADRAO = {agua: '1', de: '07:00', ate: '20:00', cada: '60', meta: '8', frasesLigadas: '1', som: '1', tema: 'escuro', corManha: 'ouro', corTarde: 'ouro', corNoite: 'ouro', copo: '200', flip: '1', citLigadas: '1',
   frases: '[{"hora":"09:00","texto":"Nenhum problema é maior que você."},{"hora":"15:00","texto":"Um passo de cada vez. Você dá conta."}]'};
@@ -850,7 +850,7 @@ const TELAS = {
         : (f ? topo('Agora, só isto') : '<h2>' + oi() + '</h2>') + titulo(f ? 'Nada de ' + f + ' por agora' : 'Tudo em dia por agora') + '<div class="acoes"><button class="bt forte" data-a="novo" data-v="hoje">Adicionar para hoje</button></div>'), menu)
       + (fazer.length + marcados.length > 2 && cfg('agua') === '1' && matchMedia('(max-width:819px)').matches ? '<div class="mold aguinha"><span>Água: ' + ml(tomei) + ' de ' + ml(meta) + '</span><button class="mini" data-a="beber">Bebi ' + ml(copoMl()) + '</button></div>' : '')
       + '<div class="cols' + (depois ? ' dia1"><div class="cols">' + depois + '</div>' : '">')
-      + '<section class="quadro agua"><div class="copos"><div class="nivel" id="nagua" style="--n:' + nivel(tomei / meta) + '"></div><div><h2>' + ml(tomei) + ' <small>de ' + ml(meta) + ' de água</small></h2><p class="nota">' + (w ? (w <= Date.now() ? 'Está na hora do próximo.' : 'Próximo aviso às ' + hm(new Date(w).getHours() * 60 + new Date(w).getMinutes()) + '.') : semAgua()) + '</p></div></div><div class="pe-cartao"><button class="bt leve" data-a="beber">Bebi ' + ml(copoMl()) + '</button><button class="bt txt" data-a="outrocopo">Outro tamanho</button></div></section></div>';
+      + '<section class="quadro agua"><div class="copos"><div class="nivel" id="nagua" style="--n:' + nivel(tomei / meta) + '"></div><div><h2>' + ml(tomei) + ' <small>de ' + ml(meta) + ' de água</small></h2><p class="nota">' + (w ? (w <= Date.now() ? 'Está na hora do próximo.' : 'Próximo aviso às ' + hm(new Date(w).getHours() * 60 + new Date(w).getMinutes()) + '.') : semAgua()) + '</p>' + linhaPassos() + '</div></div><div class="pe-cartao"><button class="bt leve" data-a="beber">Bebi ' + ml(copoMl()) + '</button><button class="bt txt" data-a="outrocopo">Outro tamanho</button></div></section></div>';
   },
   ideias() {
     const L = abertos().filter(x => !x.data).sort((a, b) => a.id < b.id ? 1 : -1), G = [...new Set(L.map(x => x.lista).filter(Boolean))].sort(); if (filtro && !G.includes(filtro)) filtro = '';
@@ -891,7 +891,7 @@ const TELAS = {
     const dados = n(CONTA ? 'Tudo fica neste aparelho e na sua conta.' : REAL ? 'Tudo fica na planilha To Do Holic (dados), no seu Google Drive.' : LIG ? 'Tudo fica neste aparelho e na planilha To Do Holic (dados), no seu Google Drive.' : NATIVO ? 'Tudo fica neste celular. Baixe uma cópia de vez em quando: apagar o app apaga tudo.' : 'Tudo fica neste navegador, neste aparelho. Baixe uma cópia de vez em quando: limpar os dados do navegador apaga tudo.')
       + bs(URLP ? '<a class="bt leve" target="_blank" rel="noopener" href="' + esc(URLP) + '">Abrir planilha</a>' : '', b('exportar', 'Baixar cópia'), b('importar', 'Juntar uma cópia')) + '<input type="file" id="arq" accept=".json,application/json" hidden>'
       + (NATIVO ? '<hr><h3>Agenda do celular</h3>' + fora('agenda', 'Mostrar a agenda do celular', APA.agenda) + (LIG && APA.agenda ? fora('agendaPc', 'Ver essa agenda no computador', APA.agendaPc) : '') + n('É só leitura: o app não muda nada nela.') : '')
-      + '<hr><h3>Avisos pelo calendário</h3>' + n('Baixe o arquivo e importe no Outlook ou no calendário do celular. Se mudar os horários, apague os antigos e importe de novo.') + bs(b('ics', 'Baixar avisos para o calendário'))
+      + ajPassos(b, bs, n, fora) + '<hr><h3>Avisos pelo calendário</h3>' + n('Baixe o arquivo e importe no Outlook ou no calendário do celular. Se mudar os horários, apague os antigos e importe de novo.') + bs(b('ics', 'Baixar avisos para o calendário'))
       + (REAL ? '' : '<hr>' + ligacao(b, bs, n)) + '<hr>' + bs(b('apresentar', 'Ver a apresentação', 'txt'));
     return '<form id="ajustes">' + (novaVersao ? '<section class="ajuste mold" id="versaonova"><h2>Tem versão nova</h2>' + n('Baixe e abra o arquivo. O que você anotou continua aqui.') + bs(b('baixarapp', 'Baixar', 'forte')) + '</section>' : '')
       + (temConta() ? linha('conta', 'Conta', !CONTA ? 'Sem conta' : CONTA.velha ? 'Entre de novo' : recusadas.size ? avisoRecusa() : esc(CONTA.email), cartaoConta()) : '')
@@ -1152,12 +1152,32 @@ function sincConta() { // itens: vence o campo mais novo; água e ajustes: a lin
       const ops = []; ['Itens', 'Agua', 'Config'].forEach(t => D[t].forEach(x => { if (assina(x) !== naConta.get(t + x.id)) ops.push({tabela: t, id: String(x.id), dados: Object.assign({}, x)}); }));
       const manda = async P => { try { await nuvem('POST', '/rest/v1/linhas?on_conflict=dono,tabela,id', P, passe, {Prefer: 'resolution=merge-duplicates,return=minimal'}); } catch (e) { if (e.status !== 400 && e.status !== 413) throw e; if (P.length > 1) { const m = P.length >> 1; await manda(P.slice(0, m)); return manda(P.slice(m)); } recusadas.add(P[0].tabela + P[0].id); return naConta.set(P[0].tabela + P[0].id, assina(P[0].dados)); } P.forEach(o => { recusadas.delete(o.tabela + o.id); naConta.set(o.tabela + o.id, assina(o.dados)); }); }; // uma linha recusada não segura as outras
       for (let i = 0; i < ops.length; i += 500) await manda(ops.slice(i, i + 500));
-      estadoConta = ''; falhasConta = 0; if (mudou) { versao++; virarDia(); atualizar(); if (NATIVO) agendarLembretes(); }
+      estadoConta = ''; falhasConta = 0; puxarPassos(passe); if (mudou) { versao++; virarDia(); atualizar(); if (NATIVO) agendarLembretes(); }
     } catch (e) { estadoConta = CONTA && CONTA.velha ? 'Entre de novo para continuar guardando na conta.' : 'Sem conexão com a conta. Tento de novo sozinho.'; falhasConta++; }
     indoConta = null; pintarEstado(); if (denovoConta) { denovoConta = false; return sincConta(); }
   })();
 }
+/* ---------- passos: o Android manda de hora em hora com uma chave que só grava passos; o iPhone busca com outra, por um atalho ---------- */
+let PAS = lido('passos', {L: []}), estadoPas = null;
+const rpcPas = async (f, c) => nuvem('POST', '/rest/v1/rpc/passos_' + f, c, await passeConta());
+async function puxarPassos(passe, ja) { if (!ja && Date.now() - (PAS.vi || 0) < 6e5) return; try { const L = await nuvem('GET', '/rest/v1/passos?select=dia,horas,mudou&order=dia.desc&limit=7', null, passe); if (!CONTA || !Array.isArray(L)) return; const antes = JSON.stringify(PAS.L); PAS = {vi: Date.now(), L}; guardar('passos', PAS); if (JSON.stringify(L) !== antes) { versao++; atualizar(); } } catch (e) {} }
+const passosHoje = () => { const x = PAS.L.find(y => y.dia === hoje()); return x ? x.horas.reduce((a, b) => a + b, 0) : 0; };
+const linhaPassos = () => { const n = CONTA && passosHoje(); if (!n) return ''; const d = new Date(PAS.L.find(y => y.dia === hoje()).mudou); return '<p class="nota passos">' + n.toLocaleString('pt-BR') + (n === 1 ? ' passo' : ' passos') + ' até ' + hm(d.getHours() * 60 + d.getMinutes()) + '</p>'; };
+async function mandarPassos() { if (PLAT !== 'android' || !APA.passos || !CONTA) return; try { estadoPas = await nat('Passos', 'enviar'); if (!estadoPas.ligado) { APA.passos = 0; guardar('aparelho', APA); } else if (estadoPas.estado === 'ok') await puxarPassos(await passeConta(), true); } catch (e) {} if (aba === 'ajustes') atualizarAjustes(); }
+async function pararPassos() { APA.passos = 0; estadoPas = null; guardar('aparelho', APA); if (PLAT === 'android') await nat('Passos', 'parar').catch(() => {}); }
+const falaPas = e => !e ? '' : e.estado === 'vazio' ? 'Nada chegou do Samsung Health ainda. Nele, abra Configurações > Health Connect e libere Passos.' : e.estado === 'permissao' ? 'Falta liberar os passos no Health Connect.' : e.estado === 'rede' ? 'Sem conexão agora. Tento de novo sozinho.' : e.ligado && !e.fundo ? 'Só atualiza com o app aberto. Para ser de hora em hora, libere o acesso em segundo plano no Health Connect.' : e.quando ? 'Última vez: ' + new Date(e.quando).toLocaleString('pt-BR', {day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit'}) + '.' : '';
+function ajPassos(b, bs, n, fora) {
+  if (!temConta() || !(PLAT === 'android' || APPLE || PAS.L.length)) return ''; if (!CONTA) return '<hr><h3>Passos</h3>' + n('Entre na sua conta para trazer os passos do Samsung Health.');
+  return '<hr><h3>Passos</h3>' + linhaPassos() + (PLAT === 'android' ? fora('passos', 'Trazer do Samsung Health', APA.passos) + n('De hora em hora, guarda na sua conta quantos passos você deu. Só isso, mais nada da sua saúde.') + (APA.passos && falaPas(estadoPas) ? '<p class="nota aviso">' + falaPas(estadoPas) + '</p>' : '') : '')
+    + bs(PLAT === 'android' && APA.passos ? b('abrirhc', 'Abrir Health Connect') : '', APPLE ? b('saude', APA.saude ? 'Refazer o atalho do Saúde' : 'Levar para o app Saúde') : '', PAS.L.length || APA.passos ? b('apagarpassos', 'Apagar os passos', 'txt') : '');
+}
+async function saude() {
+  let k; try { k = await rpcPas('chave', {tipo: 'ler'}); } catch (e) { return toast('Não consegui agora. Tente daqui a pouco.'); }
+  APA.saude = 1; guardar('aparelho', APA); atualizarAjustes(); const copia = (t, v) => '<button type="button" class="bt leve" data-a="copiar" data-v="' + esc(v) + '">' + t + '</button>';
+  abrir('<h2 id="dlgt" tabindex="-1" autofocus>Passos no app Saúde</h2><p>Quem grava no Saúde é um atalho do iPhone. Você cria uma vez só, no app Atalhos:</p><ol class="passo"><li>Em Automação, toque em + e escolha App. Marque Saúde, É Aberto e Executar Imediatamente. Depois, Nova Automação em Branco.</li><li>Adicione Obter Conteúdo do URL e cole o endereço.<br>' + copia('Copiar endereço', NUVEM.url + '/rest/v1/rpc/passos_entregar') + '</li><li>Nela, mude o Método para POST. Em Cabeçalhos, crie <b>apikey</b> e cole o código.<br>' + copia('Copiar código', NUVEM.chave) + '</li><li>Em Corpo da Solicitação, deixe JSON e crie um campo de texto <b>chave</b>. Cole a chave.<br>' + copia('Copiar chave', k) + '</li><li>Adicione Registrar Amostra de Saúde. Escolha Passos e, no valor, Conteúdo do URL.</li></ol><p class="nota">Cada vez que você abrir o Saúde, entram os passos novos de hoje e de ontem. Se andar com o iPhone e o Fit juntos, podem contar em dobro. A chave só lê passos. Abrir esta tela de novo cria outra e desliga a anterior.</p><div class="acoes pe"><button type="button" class="bt forte" data-a="fechar">Pronto</button></div>');
+}
 async function limparAparelho() { // o que é de uma pessoa não fica para a próxima
+  if (APA.passos) { if (CONTA && !CONTA.velha) await Promise.race([rpcPas('parar', {tipo: 'enviar'}).catch(() => {}), new Promise(ok => setTimeout(ok, 3000))]); await pararPassos(); } PAS = {L: []}; guardar('passos', null);
   if (APA.push) await Promise.race([pararPush().catch(() => {}), new Promise(ok => setTimeout(ok, 3000))]); if (NATIVO) try { const P = await nat('LocalNotifications', 'getPending'); if (P.notifications.length) await nat('LocalNotifications', 'cancel', {notifications: P.notifications.map(x => ({id: x.id}))}); } catch (e) {}
   if (window.caches) await caches.delete('todoholic-ligacao').catch(() => {}); ['spotify', 'ligacao', 'celular', 'aparelho', 'vistos', 'aguaid'].forEach(k => guardar(k, null)); LIG = null; APA = {}; vistos = {}; adiado = {}; SPO = {};
 }
@@ -1340,6 +1360,12 @@ function ligacao(b, bs, n) {
     + '<label class="f">' + (CONTA ? 'Chave da planilha' : 'Código') + '<input data-fora="codigo" id="codigo" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="errocod"></label><p class="nota erro" id="errocod" role="alert"></p>' + bs(b('ligar', 'Ligar este aparelho'));
 }
 const FORA = {
+  passos: async e => {
+    if (!e.checked) { rpcPas('parar', {tipo: 'enviar'}).catch(() => {}); await pararPassos(); return atualizarAjustes(); }
+    e.setAttribute('aria-busy', 'true');
+    try { const r = await nat('Passos', 'pedir'); if (!r.serve) toast('Precisa do Android 14 ou mais novo.'); else if (!r.pode) toast('Sem permissão. Dá para liberar no Health Connect.'); else { estadoPas = await nat('Passos', 'ligar', {url: NUVEM.url, publica: NUVEM.chave, chave: await rpcPas('chave', {tipo: 'enviar'})}); APA.passos = 1; guardar('aparelho', APA); if (estadoPas.estado === 'ok') await puxarPassos(await passeConta(), true); } } catch (x) { toast('Não consegui ligar agora. Tente daqui a pouco.'); }
+    atualizarAjustes();
+  },
   cit: e => {
     if (e.type === 'checkbox') return porCfg(e.name, e.checked ? '1' : '0'); const m = MOMENTOS[e.name], erro = $('#errocit');
     if (!e.validity.valid) return tremer(e, m.nome + ': escolha entre ' + m.de + ' e ' + m.ate + '.', erro); erro.textContent = ''; porCfg('citHoras', JSON.stringify(Object.assign({}, jcfg('citHoras', {}), {[e.name]: e.value})));
@@ -1350,7 +1376,10 @@ const FORA = {
   agendaPc: e => { APA.agendaPc = e.checked ? 1 : 0; APA.enviada = ''; guardar('aparelho', APA); if (e.checked) lerAgenda(); else api('celular', {eventos: []}).catch(() => {}); },
   push: async e => { e.setAttribute('aria-busy', 'true'); try { if (!e.checked) await pararPush(); else { if (await Notification.requestPermission() !== 'granted') toast('O navegador não liberou os avisos.'); else { await assinarPush(); toast('Pronto. Eu chamo você mesmo com o app fechado.'); } } } catch (x) { toast('Não consegui ligar os avisos agora.'); } atualizarAjustes(); }
 };
-Object.assign(ACOES, {ircentral: () => { aba = 'ajustes'; ajAberto = 'ajdados'; desenhar(); $('#codigo').focus(); }, iravisos: () => { aba = 'ajustes'; ajAberto = 'avisos'; desenhar(); scrollTo(0, 0); $('#avisos summary').focus({preventScroll: true}); }, telaconta: b => telaConta(b.dataset.v),
+Object.assign(ACOES, {saude, abrirhc: () => nat('Passos', 'abrir').catch(() => toast('Abra Ajustes do celular e procure Health Connect.')),
+  copiar: async b => { try { await navigator.clipboard.writeText(b.dataset.v); b.textContent = 'Copiado'; } catch (e) { toast('Não consegui copiar.'); } },
+  apagarpassos: () => abrir('<h2 id="dlgt" tabindex="-1" autofocus>Apagar os passos?</h2><p>Some tudo o que está guardado na conta, e os aparelhos param de mandar. O Samsung Health e o Saúde não mudam.</p><div class="acoes pe"><button class="bt forte">Apagar</button><button type="button" class="bt leve" data-a="fechar">Cancelar</button></div>', () => { rpcPas('parar', {tipo: 'tudo'}).then(async () => { await pararPassos(); PAS = {L: []}; guardar('passos', PAS); versao++; atualizar(); atualizarAjustes(); toast('Passos apagados.'); }).catch(() => toast('Não consegui apagar agora. Nada mudou.')); }),
+  ircentral: () => { aba = 'ajustes'; ajAberto = 'ajdados'; desenhar(); $('#codigo').focus(); }, iravisos: () => { aba = 'ajustes'; ajAberto = 'avisos'; desenhar(); scrollTo(0, 0); $('#avisos summary').focus({preventScroll: true}); }, telaconta: b => telaConta(b.dataset.v),
   sairconta: async b => {
     let certo = false; await ocupar(b, 'Conferindo…', () => Promise.race([sincConta().then(() => { certo = !estadoConta && !CONTA.velha && !recusadas.size; }), new Promise(ok => setTimeout(ok, 5000))]));
     abrir('<h2 id="dlgt" tabindex="-1" autofocus>Sair da conta?</h2><p>' + (certo ? 'Está tudo guardado na conta. Este aparelho fica limpo.' : recusadas.size ? (recusadas.size > 1 ? recusadas.size + ' coisas não couberam' : 'Uma coisa não coube') + ' na conta. Baixe uma cópia antes: ao sair, este aparelho fica limpo.' : 'Pode ter coisa que ainda não subiu para a conta. Baixe uma cópia antes: ao sair, este aparelho fica limpo.') + '</p>' + (certo ? '' : '<button type="button" class="bt forte" data-a="exportar">Baixar uma cópia</button>') + '<div class="acoes pe"><button class="bt ' + (certo ? 'forte' : 'leve') + '">' + (certo ? 'Sair' : 'Sair mesmo assim') + '</button><button type="button" class="bt leve" data-a="fechar">Cancelar</button></div>', () => { sairConta(); }); },
@@ -1390,14 +1419,14 @@ function comecarFora() {
   if (NATIVO) {
     nat('LocalNotifications', 'registerActionTypes', {types: [{id: 'agua', actions: [{id: 'bebi', title: 'Bebi'}]}]}).catch(() => {});
     Capacitor.addListener('LocalNotifications', 'localNotificationActionPerformed', e => { if (e.actionId === 'bebi') beber(1); });
-    if (PLAT === 'android') { Capacitor.addListener('Tela', 'toque', lerToques); lerToques(); nat('LocalNotifications', 'deleteChannel', {id: 'avisos'}).catch(() => {}); }
+    if (PLAT === 'android') { Capacitor.addListener('Tela', 'toque', lerToques); lerToques(); mandarPassos(); nat('LocalNotifications', 'deleteChannel', {id: 'avisos'}).catch(() => {}); }
     lerAgenda(); agendarLembretes(); verVersao();
   }
   if (SITE && /[?&]state=/.test(location.search)) { const u = location.href; history.replaceState(null, '', location.pathname); voltarDoSpotify(u); }
   if (NATIVO) { const volta = e => { if (e && String(e.url).startsWith(voltaSpo())) voltarDoSpotify(e.url); }; Capacitor.addListener('App', 'appUrlOpen', volta); nat('App', 'getLaunchUrl').then(volta).catch(() => {}); }
   sincConta(); setInterval(() => { if (!document.hidden) sincConta(); }, 60000); addEventListener('online', sincConta); document.addEventListener('visibilitychange', () => { if (!document.hidden) sincConta(); });
   sincronizar(); setInterval(() => { if (!document.hidden) sincronizar(); }, 60000);
-  document.addEventListener('visibilitychange', () => { if (document.hidden) { if (NATIVO) agendarLembretes(); } else { lerToques(); sincronizar(); if (NATIVO) lerAgenda(); } });
+  document.addEventListener('visibilitychange', () => { if (document.hidden) { if (NATIVO) agendarLembretes(); } else { lerToques(); mandarPassos(); sincronizar(); if (NATIVO) lerAgenda(); } });
   addEventListener('online', sincronizar);
 }
 
