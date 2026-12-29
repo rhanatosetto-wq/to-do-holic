@@ -1,10 +1,10 @@
 /* Deixa o To Do Holic abrir sem internet e recebe os avisos (push). A versão é trocada pelo montar.py. */
-const VERSAO = 'todoholic-f1a8e3dbc1', LIGACAO = 'todoholic-ligacao';
+const VERSAO = 'todoholic-f301df9a9d', LIGACAO = 'todoholic-ligacao';
 const BASE = ['./', 'manifest.json', 'icones/icone-192.png', 'icones/icone-180.png'];
 self.addEventListener('install', e => e.waitUntil(caches.open(VERSAO).then(c => c.addAll(BASE)).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(L => Promise.all(L.filter(k => k.startsWith('todoholic-') && k !== VERSAO && k !== LIGACAO).map(k => caches.delete(k)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', e => {
-  const u = new URL(e.request.url); if (e.request.method !== 'GET' || u.origin !== location.origin) return;
+  const u = new URL(e.request.url); if (e.request.method !== 'GET' || u.origin !== location.origin || /\.apk$|versao\.json$/.test(u.pathname)) return; // o instalador nunca entra no lugar da página
   // página: internet primeiro (até 3 s), cópia guardada se faltar; resto: cópia primeiro
   if (e.request.mode === 'navigate') return e.respondWith((async () => {
     const c = await caches.open(VERSAO), rede = fetch(e.request).then(r => { if (r.ok) c.put('./', r.clone()); return r; });
