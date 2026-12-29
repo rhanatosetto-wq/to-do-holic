@@ -50,7 +50,7 @@
 /* preto com dourado no escuro: preto de verdade; dourado só no que se toca, no número e na água (dourado diluído em preto vira marrom) */
 [data-c=ouro][data-t=d]{--c2:#1C1A16;--d1:#161616;--d1r:22,22,22;--d2:#161616;--d3:#2A2824;--d4:#101010;--suave:#B9B2A3;--agua:#6E5218;--borda:#6F6656;--desl:#6B665C;--fio:rgba(224,176,76,.24)}
 [data-c=ouro][data-t=d] .dentro{--suave:var(--apoio);box-shadow:inset 0 0 0 1px rgba(224,176,76,.28)}[data-c=ouro][data-t=d] .liga input:checked{background:var(--c4)}[data-c=ouro][data-t=d] .onda{fill:#6E5218;opacity:.75}[data-c=ouro][data-t=d] .onda.dois{fill:#0B0B0C;opacity:.86}[data-c=ouro][data-t=d] #capa{background:radial-gradient(120% 70% at 50% 0,#2C2618,#0B0B0C 72%)}
-*{box-sizing:border-box}html{scroll-padding:calc(76px + env(safe-area-inset-top)) 0 calc(var(--barra) + var(--e16))}
+*{box-sizing:border-box}html{scroll-padding:calc(76px + env(safe-area-inset-top)) 0 calc(var(--barra) + var(--fx,0px) + var(--e16))}
 body{margin:0;background:var(--fundo);color:var(--tinta);font:400 17px/1.4 var(--letra);-webkit-text-size-adjust:100%}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer;background:none;border:0;padding:0;text-align:left}
@@ -67,7 +67,7 @@ h1,h2,h3,p{margin:0}h2,h3{font-size:17px;font-weight:600}
 .engre svg,.nav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}:is(.engre,.nav button)[aria-current=page] svg{stroke-width:2}
 .estado{position:absolute;right:0;top:100%;background:var(--fundo);color:var(--suave);font-size:14px;padding:var(--e4) var(--l) var(--e8);border-radius:0 0 0 var(--rc)}.estado:empty{display:none}
 /* página: toda margem lateral mora aqui */
-main{display:grid;align-content:start;gap:var(--e16);padding:var(--e8) var(--l) calc(var(--barra) + var(--e16))}main[data-aba=timer]{padding-bottom:var(--barra)}main>*{min-width:0}
+main{display:grid;align-content:start;gap:var(--e16);padding:var(--e8) var(--l) calc(var(--barra) + var(--fx,0px) + var(--e16))}main[data-aba=timer]{padding-bottom:calc(var(--barra) + var(--fx,0px))}main>*{min-width:0}
 .cols{display:grid;gap:var(--e16)}.cols>*{min-width:0}.cab{display:flex;justify-content:space-between;align-items:center;gap:var(--e12);min-height:44px}
 .tit{font-size:28px;line-height:1.2;font-weight:700;letter-spacing:-.02em}main>section:not(.quadro)>.cab{padding-inline:calc(var(--q) + var(--pl))}main>section:not(.quadro)>.cab>.mini{margin-right:calc(-1*var(--e12))}.cron>.cab{padding-inline:calc(var(--q) + var(--p)) var(--q)}.icones{display:flex;gap:var(--e4)}.icones .so{width:48px;height:48px;display:grid;place-items:center;border-radius:24px;color:var(--tinta)}.cron.on .icones{order:-1;align-self:end;margin:calc(-1*var(--e8)) calc(-1*var(--e8)) 0}
 /* cartão: com título (.quadro) ou sem (.mold); raio de dentro = raio de fora menos a moldura */
@@ -138,8 +138,8 @@ main{display:grid;align-content:start;gap:var(--e16);padding:var(--e8) var(--l) 
 /* ajustes */
 .ajuste{gap:var(--e12)}.ajuste h2{font-size:20px;font-weight:700;letter-spacing:-.01em}.ajuste .par{display:grid;grid-template-columns:148px 1fr;gap:var(--e8)}.ajuste .acoes .bt{flex:1 1 auto}
 /* menu: o único vidro */
-.nav{position:fixed;z-index:6;inset:auto var(--l) calc(var(--e12) + var(--pe));display:grid;grid-template-columns:repeat(5,1fr);padding:var(--q);border:1px solid var(--fio);border-radius:var(--rm);background:var(--vidro);-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);box-shadow:var(--alta)}
-.nav button{display:grid;justify-items:center;align-content:center;gap:2px;min-height:54px;border-radius:calc(var(--rm) - var(--q) - 1px);font-size:13px;color:var(--suave);font-variant-numeric:tabular-nums}.nav [aria-current=page]{background:var(--tom);color:var(--notom);font-weight:600}
+.nav{position:fixed;z-index:6;inset:auto var(--l) calc(var(--e12) + var(--pe));display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:var(--q);border:1px solid var(--fio);border-radius:var(--rm);background:var(--vidro);-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);box-shadow:var(--alta)}
+.nav button{display:grid;justify-items:center;align-content:center;gap:2px;min-height:54px;border-radius:calc(var(--rm) - var(--q) - 1px);font-size:var(--nl,13px);color:var(--suave);font-variant-numeric:tabular-nums}.nav [aria-current=page]{background:var(--tom);color:var(--notom);font-weight:600}
 /* janelas */
 dialog{border:0;padding:0;color:var(--tinta);background:var(--folha);width:100%;max-width:520px;max-height:92vh;max-height:92dvh;overflow:auto;border-radius:var(--r) var(--r) 0 0;margin:auto auto 0}dialog::backdrop{background:rgba(var(--c1r),.4);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
 dialog form{padding:var(--pa) var(--pa) 0;display:grid;gap:var(--e16)}dialog h2{font-size:22px;line-height:1.25;font-weight:700;letter-spacing:-.02em}dialog .cab{margin-block:calc(-1*var(--e8))}
@@ -159,7 +159,7 @@ summary{list-style:none;display:flex;justify-content:space-between;align-items:c
 @media(max-width:360px){:root{--borda-l:12px;--p:12px;--pa:16px}.dois,.ajuste .par{grid-template-columns:1fr}.dentro .cab .txt{font-size:15px}.pe .leve{min-width:96px}}
 @media(max-height:700px){.dentro{padding:var(--e16)}.dentro .acoes{margin-top:var(--e8)}.agora .bt{min-height:48px}.agora .bt.trocar{min-height:44px}.conta{font-size:48px}.pausa h2:nth-of-type(2){margin-top:var(--e4)}}
 @media(min-width:820px) and (min-height:500px){:root{--borda-l:24px;--p:20px;--pl:20px;--barra:24px;--lado:calc(var(--e16) + env(safe-area-inset-left))}html{scroll-padding-top:92px}body{padding-left:calc(232px + var(--lado))}
-.topo,main{max-width:1128px;margin-inline:auto}.topo{z-index:7;padding-top:var(--e24)}main,.cols{gap:var(--e24)}main,main[data-aba=timer]{padding-bottom:var(--e24)}
+.topo,main{max-width:1128px;margin-inline:auto}.topo{z-index:7;padding-top:var(--e24)}main,.cols{gap:var(--e24)}main,main[data-aba=timer]{padding-bottom:calc(var(--e24) + var(--fx,0px))}
 .nav{inset:var(--e16) auto var(--e16) var(--lado);width:216px;grid-template-columns:1fr;align-content:start;gap:var(--e4);padding:80px var(--e8) var(--e8);border:0;border-radius:var(--r);background:var(--moldura);-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:inset 0 0 0 1px var(--fio),var(--alta)}
 .nav button,.engre{display:flex;align-items:center;justify-content:start;gap:var(--e12);min-height:52px;padding:0 var(--e16);border-radius:var(--ro);font-size:17px}:is(.nav button,.engre)[aria-current=page]{background:var(--folha);color:var(--tinta);font-weight:600}
 .engre{position:fixed;left:calc(var(--lado) + var(--e8));bottom:var(--e24);width:200px;margin:0}.engre span{display:inline}
@@ -184,7 +184,7 @@ body:has(#zona:not([hidden])) #toast{display:none}body:has(#flip:not([hidden])) 
 .cit .dentro{gap:var(--e16)}@media(max-width:819px){.cit .acoes .bt:last-child{grid-column:1/-1}}
 .lcit{list-style:none;margin:0;padding:0;display:grid}.lcit li{padding:var(--e12) 0;display:grid;grid-template-columns:1fr auto;gap:var(--e8);align-items:center}.lcit li+li{border-top:1px solid var(--linha)}.lcit small{display:block;color:var(--suave);font-size:14px;margin-top:var(--e4)}
 .temas{display:flex;flex-wrap:wrap;gap:var(--e8)}.temas button{min-height:44px;padding:0 var(--e16);border-radius:var(--rd);background:var(--campo);border:1px solid var(--borda);color:var(--tinta)}.temas [aria-pressed=true]{background:var(--tom);border-color:var(--aro);color:var(--notom)}.temas [aria-pressed=false]{color:var(--suave)}
-@media(max-width:380px){.nav button{font-size:12px}}
+@media(max-width:380px){.nav button{font-size:var(--nl,12px)}}
 /* relógio de fichas: preto e branco em qualquer paleta */
 #flip{position:fixed;inset:0;z-index:25;background:#000;color:#F4F4F4;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:1fr auto;padding:calc(var(--e16) + env(safe-area-inset-top)) max(var(--e16),env(safe-area-inset-right)) calc(var(--e12) + var(--pe)) max(var(--e16),env(safe-area-inset-left))}#flip[hidden]{display:none}#flip:focus{outline:0}#flip :focus-visible,.pip.fc :focus-visible{outline-color:#fff}
 .flip{container-type:size;min-height:0;display:flex;align-items:center;justify-content:center;font-family:Inter,"Helvetica Neue",Helvetica,Arial,sans-serif}.fichas{--w:min(46cqw,108cqh);display:flex;gap:calc(var(--w)*.06)}.fichas.tres{--w:min(30.5cqw,108cqh)}
@@ -227,10 +227,10 @@ body:has(#zona:not([hidden])) #toast{display:none}body:has(#flip:not([hidden])) 
 .cel .ck svg{width:22px;height:22px;fill:none;stroke:var(--suave);stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}.cel .it b{white-space:nowrap}
 
 /* faixa: água, frase e citação aparecem sem tomar a tela */
-#faixa{position:fixed;z-index:25;left:var(--l);right:var(--l);bottom:calc(var(--barra) + var(--e8));margin:auto;max-width:560px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:var(--e8) var(--e12);min-height:64px;padding:var(--e12) var(--e12) var(--e12) var(--e16);border-radius:var(--rd);background:var(--folha);border:1px solid var(--borda);box-shadow:var(--alta)}#faixa p{font-weight:600}#faixa small{display:block;color:var(--suave);font-size:14px}#faixa span{flex:none;margin-left:auto;display:flex;gap:var(--e4)}#faixa .bt{min-height:44px;padding-inline:var(--e12)}#faixa>div{flex:1 1 150px}#faixa p{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}#faixa[hidden]{display:none}#faixa:not([hidden]){animation:chegafaixa .22s ease-out}@keyframes chegafaixa{from{opacity:0;transform:translateY(8px)}}body:has(#toast:not(:empty)) #faixa,body:has(#capa:not([hidden])) #faixa{visibility:hidden}@media(min-width:820px) and (min-height:500px){#faixa{left:auto;width:400px;bottom:var(--e24)}}
+#faixa{position:fixed;z-index:25;left:var(--l);right:var(--l);bottom:calc(var(--barra) + var(--e8));margin:auto;max-width:560px;display:flex;align-items:center;gap:var(--e12);min-height:60px;padding:var(--e8) var(--e8) var(--e8) var(--e16);border-radius:var(--rd);background:var(--folha);border:1px solid var(--borda);box-shadow:var(--alta);line-height:1.3}#faixa>div{flex:1 1 0;min-width:0}#faixa p{font-weight:600;font-size:16px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}#faixa small{display:block;color:var(--suave);font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#faixa span{flex:none;display:flex;gap:var(--e4)}#faixa .bt{min-height:44px;padding-inline:var(--e12)}#faixa .so{width:44px;padding:0;display:grid;place-items:center}#faixa[hidden]{display:none}#faixa:not([hidden]){animation:chegafaixa .22s ease-out}@keyframes chegafaixa{from{opacity:0;transform:translateY(8px)}}body:has(#toast:not(:empty)) #faixa,body:has(#capa:not([hidden])) #faixa{visibility:hidden}@media(min-width:820px) and (min-height:500px){#faixa{left:auto;width:400px;bottom:var(--e24)}}@media(max-height:499px){#faixa{position:absolute;top:var(--topo,64px);bottom:auto}main,main[data-aba=timer]{padding-top:calc(var(--fx,0px) + var(--e8));padding-bottom:calc(var(--barra) + var(--e16))}}
 
 #capa .f [aria-invalid]{border:2px solid #FFB59A!important;box-shadow:none}#capa .f [aria-invalid]:focus{outline-color:#FFB59A}.topo{flex-wrap:wrap}.captura{flex-basis:0}.estado{position:static;flex:1 0 100%;padding:0;text-align:right;background:none}#capa .junto{margin-top:-10px}#capa .aviso{font-size:15px;color:var(--c5)}
-.onda{animation:chegaonda 4.8s ease-out 1,sobe .9s cubic-bezier(.22,1,.36,1)!important}.onda.dois{animation-direction:normal!important}@keyframes chegaonda{from{transform:translateX(-14%)}}#capa:has(.porta)>.onda{animation:none!important}#capa .leve2{background:rgba(255,255,255,.12)}@media(max-height:700px){#capa .boia{width:132px}}.boia{animation-duration:4.8s;animation-iteration-count:1}
+.onda{animation:chegaonda 4.8s ease-out 1,sobe .9s cubic-bezier(.22,1,.36,1)!important}.onda.dois{animation-direction:normal!important}@keyframes chegaonda{from{transform:translateX(-14%)}}#capa:has(.porta)>.onda{animation:none!important}#capa .bt.txt.leve2{background:rgba(255,255,255,.12)}@media(max-height:700px){#capa .boia{width:132px}}.boia{animation-duration:4.8s;animation-iteration-count:1}
 @media(prefers-reduced-motion:reduce){.onda,.boia{animation:none!important}}
 :root[data-t=d] .dentro .leve{box-shadow:inset 0 0 0 1px var(--borda)}
 @media(min-width:820px) and (min-height:500px){:root[data-t=d] :is(.nav button,.engre)[aria-current=page]{background:var(--tom);color:var(--notom)}:root[data-t=d] :is(.nav button,.engre)[aria-current=page] svg{color:var(--c4)}}
@@ -271,6 +271,7 @@ const REAL = typeof google !== 'undefined' && google.script && google.script.run
 const PIP = !REAL && 'documentPictureInPicture' in window;
 let CHAVE = 'todoholic-dados'; // com conta, cada pessoa tem a própria gaveta neste aparelho
 const NUVEM = /*conta:inicio*/{"url": "https://jbuzkgpazspwekvzfqcv.supabase.co", "chave": "sb_publishable_ylCfCFdHIBlgRLEDXC2Igg_OP_AHPN3"}/*conta:fim*/; // o montar.py preenche com conta/conta.json; a chave é a pública
+const VERSAO = 7; // o montar.py preenche com versao.txt
 const PALETAS = /*paletas:inicio*/{ouro: 'Preto e dourado', jardim: 'Jardim', mocha: 'Mocha', marinho: 'Marinho e areia', rose: 'Rosé e champanhe', lavanda: 'Lavanda', grafite: 'Grafite e taupe', roxo: 'Roxo', floresta: 'Floresta', ceu: 'Céu e laranja', neon: 'Grafite e rosa neon', teal: 'Petróleo e laranja', poente: 'Pôr do sol', uva: 'Uva e mel', oliva: 'Oliva e dourado', azul: 'Azul de sempre'}/*paletas:fim*/; // vem do cores.py
 const PADRAO = {agua: '1', de: '07:00', ate: '20:00', cada: '60', meta: '8', frasesLigadas: '1', som: '1', tema: 'escuro', corManha: 'ouro', corTarde: 'ouro', corNoite: 'ouro', copo: '200', flip: '1', citLigadas: '1',
   frases: '[{"hora":"09:00","texto":"Nenhum problema é maior que você."},{"hora":"15:00","texto":"Um passo de cada vez. Você dá conta."}]'};
@@ -301,11 +302,14 @@ function chamar(fn, ...a) {
   if (fn === 'carregar') return Promise.resolve(JSON.stringify({dados: JSON.parse(localStorage.getItem(CHAVE) || 'null') || D}));
   // Duas abas do mesmo arquivo: junta com o que já está gravado, linha a linha.
   const g = JSON.parse(localStorage.getItem(CHAVE) || 'null') || {Itens: [], Agua: [], Config: []};
-  JSON.parse(a[0]).forEach(o => juntar(g, o.t, o.r)); localStorage.setItem(CHAVE, JSON.stringify(g)); mudouAlgo(); return Promise.resolve('{}');
+  JSON.parse(a[0]).forEach(o => juntar(g, o.t, o.r)); try { gravar(g); } finally { mudouAlgo(); } return Promise.resolve('{}'); // sem espaço aqui, ainda sobe para a conta
 }
-function juntar(base, t, r) { const i = base[t].findIndex(x => x.id === r.id); if (i < 0) base[t].push(r); else if (String(r.atualizado) >= String(base[t][i].atualizado)) base[t][i] = r; else return false; return true; }
-function por(t, r) { // muda na tela na hora e envia por trás
-  const v = D[t].find(x => x.id === r.id), ant = v && Date.parse(v.atualizado) || 0, n = Object.assign({}, v, r, {atualizado: new Date(Math.max(Date.now(), ant + 1)).toISOString()});
+let cheio = ''; // por que este aparelho não está guardando
+const gravar = g => { try { localStorage.setItem(CHAVE, JSON.stringify(g)); cheio = ''; } catch (e) { cheio = e.name === 'QuotaExceededError' ? 'Sem espaço neste aparelho.' : 'Este navegador não deixou salvar.'; throw e; } };
+const inteira = (t, r) => !!r && typeof r.id === 'string' && (t !== 'Itens' || typeof r.texto === 'string'); // linha sem texto travava a abertura
+function juntar(base, t, r) { if (!inteira(t, r)) return false; const i = base[t].findIndex(x => x.id === r.id); if (i < 0) base[t].push(r); else if (String(r.atualizado) >= String(base[t][i].atualizado)) base[t][i] = r; else return false; return true; }
+function por(t, r, sozinho) { // muda na tela na hora e envia por trás; sozinho: ajuste automático, que nunca vence uma mudança de verdade
+  const v = D[t].find(x => x.id === r.id), ant = v && Date.parse(v.atualizado) || 0, n = Object.assign({}, v, r, {atualizado: new Date(sozinho && ant ? ant + 1 : Math.max(Date.now(), ant + 1)).toISOString()});
   juntar(D, t, n); fila.push({t, r: n}); versao++; guardarFila(); enviar();
 }
 const guardarFila = () => { if (REAL) try { localStorage.setItem('todoholic-fila', JSON.stringify(fila)); } catch (e) {} }; // sem internet e fechou: envia na próxima vez
@@ -314,13 +318,13 @@ async function enviar() {
   if (enviando || !fila.length || !pronto) return;
   enviando = true; const lote = fila.slice(0, 2000);
   try { await chamar('salvar', JSON.stringify(lote)); fila.splice(0, lote.length); guardarFila(); if (REAL) $('#estado').textContent = ''; else pintarEstado(); enviando = false; if (fila.length) enviar(); }
-  catch (e) { enviando = false; $('#estado').textContent = REAL ? 'Sem conexão, tentando de novo' : 'Este navegador não deixou salvar'; setTimeout(enviar, 8000); }
+  catch (e) { enviando = false; if (REAL) $('#estado').textContent = 'Sem conexão, tentando de novo'; else { cheio = cheio || 'Este navegador não deixou salvar.'; pintarEstado(); } setTimeout(enviar, 8000); }
 }
 async function carregar() {
   if (pronto && fila.length || enviando) return; const v = versao;
   try {
     const r = JSON.parse(await chamar('carregar')); if (v !== versao && pronto) return;
-    const antes = JSON.stringify(D); D = r.dados; fila.forEach(o => juntar(D, o.t, o.r)); URLP = r.planilha || URLP; if (r.celular) CEL = r.celular; ultimaCarga = Date.now(); const novo = !pronto; pronto = true; virarDia();
+    const antes = JSON.stringify(D); D = r.dados; D.Itens = D.Itens.filter(x => inteira('Itens', x)); fila.forEach(o => juntar(D, o.t, o.r)); URLP = r.planilha || URLP; if (r.celular) CEL = r.celular; ultimaCarga = Date.now(); const novo = !pronto; pronto = true; virarDia();
     if (novo) desenhar(); else if (antes !== JSON.stringify(D)) atualizar(); enviar();
   } catch (e) {
     if (!pronto) { $('#main').innerHTML = '<p class="vazio">Não consegui abrir os seus dados. Confira a internet.</p><div><button class="bt" data-a="recarregar">Tentar de novo</button></div>'; }
@@ -337,7 +341,7 @@ const FRENTES = ['Trabalho', 'Faculdade', 'Pessoal'];
 const norm = s => String(s || '').trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
 const doDia = k => { const o = jcfg(k, {}); return o.dia === hoje() ? o : null; };
 const frente = () => { const c = doDia('chapeu'); return c && c.ligado && FRENTES.includes(c.nome) ? c.nome : ''; };
-const pausa = () => doDia('pausa');
+const pausa = () => { const o = jcfg('pausa', {}); return o.dia === hoje() || o.fim > Date.now() ? o : null; }; // a meia-noite não corta a pausa
 const semPilha = () => doDia('leve');
 const chave = f => 'parou-' + norm(f);
 const anotacao = () => { const f = frente(); return f && !pausa() && !semPilha() ? cfg(chave(f)) : ''; };
@@ -362,7 +366,7 @@ function deHoje() { // sem hora, ou com hora que já passou: vai para a fila de 
 }
 function proxima(x) { let d = x.data; do { d = somaDia(d, x.repete === 'semana' ? 7 : 1); } while (d <= hoje() || (x.repete === 'uteis' && [0, 6].includes(new Date(d + 'T12:00').getDay()))); return d; }
 function virarDia() { // repetida que ficou para trás passa para a ocorrência mais recente, para avisar hoje também
-  const h = hoje(); abertos().filter(x => x.repete && x.data && x.data < h).forEach(x => { let d = x.data; if (x.repete === 'semana') while (somaDia(d, 7) <= h) d = somaDia(d, 7); else { d = h; if (x.repete === 'uteis') while ([0, 6].includes(new Date(d + 'T12:00').getDay())) d = somaDia(d, -1); } if (d > x.data) por('Itens', {id: x.id, data: d}); });
+  const h = hoje(); abertos().filter(x => x.repete && x.data && x.data < h).forEach(x => { let d = x.data; if (x.repete === 'semana') while (somaDia(d, 7) <= h) d = somaDia(d, 7); else { d = h; if (x.repete === 'uteis') while ([0, 6].includes(new Date(d + 'T12:00').getDay())) d = somaDia(d, -1); } if (d > x.data) por('Itens', {id: x.id, data: d}, true); });
 }
 function concluir(id) {
   const x = item(id); if (!x) return; const antes = Object.assign({}, x); if (tm().item === id) porCfg('timer', '');
@@ -405,7 +409,7 @@ function apitar() {
 }
 function windows(txt) { try { if (!REAL && !APA.push && window.Notification && Notification.permission === 'granted') { const n = new Notification('To Do Holic', {body: txt, tag: "todoholic", renotify: true, requireInteraction: true}); n.onclick = () => { focus(); n.close(); }; } } catch (e) {} }
 function avisar(a) { alerta = Object.assign({desde: Date.now()}, a); apitar(); windows(a.texto); pintarAlerta(); }
-const BOT = {item: [['ok', 'Ok, estou indo'], ['depois', 'Daqui a 10 min']], timer: [['ok', 'Fechar'], ['mais5', 'Mais 5 min']]};
+const BOT = {item: [['ok', 'Ok, estou indo'], ['depois', 'Daqui a 10 min']], timer: [['ok', 'Fechar'], ['mais5', 'Mais 5 min']], teste: [['ok', 'Funcionou']]};
 const botoes = a => (a.tipo === 'timer' && a.item && abertos().some(x => x.id === a.item) ? [['terminei', 'Terminei'], ['mais5', 'Mais 5 min'], ['ok', 'Parar por aqui']] : BOT[a.tipo]).map(([v, t], i) => '<button class="bt' + (i ? ' leve' : '') + '" data-a="resp" data-v="' + v + '">' + t + '</button>').join('');
 const textoAviso = a => a.hora ? '<b>' + a.hora + '</b><p>' + esc(a.nome) + '</p>' : a.tipo === 'timer' && a.texto2 ? '<span class="sub">Acabou o tempo</span><p>' + esc(a.texto2) + '</p>' : '<p>' + esc(a.texto) + '</p>';
 let dlgPausado = false, foco = null;
@@ -419,7 +423,7 @@ function fecharAlerta() { alerta = null; pintarAlerta(); bater(); }
 function responder(v) {
   const a = alerta; if (!a) return;
   if (v === 'depois') adiado[a.chave] = Date.now() + 6e5; else { vistos[a.chave] = Date.now(); delete adiado[a.chave]; }
-  if (a.tipo === 'timer') porCfg('timer', '');
+  if (a.tipo === 'timer' && 't' + tm().acabou === a.chave) porCfg('timer', ''); // um aviso velho não apaga o timer novo
   if (v === 'terminei') concluir(a.item);
   if (v === 'mais5') comecar(5, a.texto2, a.item);
   fecharAlerta(); if (v !== 'mais5') atualizar();
@@ -431,26 +435,32 @@ const oi = () => ({manha: 'Bom dia', tarde: 'Boa tarde', noite: 'Boa noite'})[pe
 const retrato = () => { const L = deHoje(), w = proximaAgua(); return JSON.stringify([L.fazer.map(x => x.id), L.marcados.map(x => x.id), w && w <= Date.now() ? 1 : w, hoje(), frente(), !!pausa(), !!semPilha(), periodo(), celHoje().length]); };
 let entrou = Date.now(); // água e frase só tomam a tela se a hora chegar com o app em uso; o que venceu antes fica no cartão
 const capaAberta = () => !$('#capa').hidden;
+let preso = 0, solto = [0, 0]; // quando timer, pausa ou citação seguraram a água, e até quando
+const cartaoAguaVisto = () => { const e = !document.hidden && aba === 'hoje' && $('.quadro.agua'); if (!e) return false; const r = e.getBoundingClientRect(), n = $('#nav').getBoundingClientRect(); return r.top >= 0 && r.bottom <= (n.top > r.top && n.left < r.right ? n.top : innerHeight); }; // o cartão na tela já diz que está na hora
 function devido(agora, h, m) {
   const quando = x => new Date(x.data + 'T' + x.hora).getTime(), t = tm(), w = proximaAgua();
   const i = abertos().find(x => { if (!x.data || !x.hora) return false; const k = 'i' + x.id + x.data + x.hora, q = quando(x); return !vistos[k] && (adiado[k] ? agora >= adiado[k] : agora >= q - (+x.aviso || 0) * 6e4 && agora <= q + 36e5); });
   if (i) return {tipo: 'item', peso: 3, chave: 'i' + i.id + i.data + i.hora, texto: i.hora + ' ' + i.texto.slice(0, 160), hora: i.hora, nome: i.texto.slice(0, 160)};
-  if (t.acabou && agora - t.acabou < 36e5) return {tipo: 'timer', peso: 2, chave: 't' + t.acabou, texto: 'Acabou o tempo' + (t.texto ? ': ' + t.texto : ''), texto2: t.texto, item: t.item};
-  if (t.fim > agora) return null; // com timer rodando, só compromisso interrompe
-  if (pausa() && pausa().fim > agora) return null; // o cartão já pede água; água e frase voltam quando ela acaba
-  let q = w; const passo = Math.max(5, +cfg('cada') || 60) * 6e4; if (q && q < entrou) q += Math.ceil((entrou - q) / passo) * passo;
-  if (q && agora >= q && agoraMin() <= min(cfg('ate'))) return {tipo: 'agua', peso: 1, chave: 'agua', texto: 'Hora de beber água'};
-  const M = momento(), kc = 'c' + M.data + M.k, idade = m - min(horaCit(M.k)); if (cfg('citLigadas') === '1' && M.data === h && idade >= 0 && idade <= 30 && !vistos[kc] && aba !== 'citacoes') return {tipo: 'citacao', peso: 0, chave: kc, texto: textoCit(citacaoDe(M.data, M.k)), titulo: MOMENTOS[M.k].titulo};
+  const segura = de => { preso = Math.min(preso || agora, de || agora); };
+  if (t.acabou && agora - t.acabou < 36e5) return segura(), {tipo: 'timer', peso: 2, chave: 't' + t.acabou, texto: 'Acabou o tempo' + (t.texto ? ': ' + t.texto : ''), texto2: t.texto, item: t.item};
+  if (t.fim > agora) return segura(t.fim - (t.total || 0)), null; // com timer rodando, só compromisso interrompe
+  if (pausa() && pausa().fim > agora) return segura(pausa().fim - 3e5), null; // o cartão já pede água; água e frase voltam quando ela acaba
+  const M = momento(), kc = 'c' + M.data + M.k, idade = m - min(horaCit(M.k)); if (cfg('citLigadas') === '1' && M.data === h && idade >= 0 && idade <= 30 && !vistos[kc] && aba !== 'citacoes') return segura(), {tipo: 'citacao', peso: 0, chave: kc, texto: textoCit(citacaoDe(M.data, M.k)), titulo: MOMENTOS[M.k].titulo}; // são só quatro por dia: passa na frente da água
+  if (preso) { solto = [preso, agora]; preso = 0; }
+  const passo = Math.max(5, +cfg('cada') || 60) * 6e4; let q = w && w <= agora ? w + Math.floor((agora - w) / passo) * passo : 0; if (q && q < entrou) q = 0;
+  if (q && q >= solto[0] && q <= solto[1]) q = solto[1]; // a hora chegou enquanto algo segurava: vale a partir de agora
+  if (q && agora - q <= Math.min(6e5, passo / 2) && agoraMin() <= min(cfg('ate')) && !cartaoAguaVisto()) return {tipo: 'agua', peso: 1, chave: 'agua', texto: 'Hora de beber água'}; // ignorada, sai em 10 min e volta no próximo horário
   if (cfg('frasesLigadas') !== '1') return null; const F = jcfg('frases', []), n = F.findIndex((x, j) => !vistos['f' + h + x.hora + j] && min(x.hora) >= 0 && m >= min(x.hora) && m <= min(x.hora) + 30 && new Date(h + 'T' + x.hora).getTime() > entrou - 6e4);
   return n < 0 ? null : {tipo: 'frase', peso: 0, chave: 'f' + h + F[n].hora + n, texto: F[n].texto};
 }
 let faixa = null, folga = 0; // uma por vez; a próxima espera 5 min
-const LEVE = {agua: () => [['bebi', 'Bebi ' + ml(copoMl())], ['depois', 'Depois']], frase: () => [['ok', 'Fechar']], citacao: () => [['ler', 'Ler'], ['ok', 'Fechar']]};
-const botoesFaixa = a => LEVE[a.tipo]().map(([v, t], i) => '<button class="bt' + (i ? ' txt' : ' leve') + '" data-a="faixa" data-v="' + v + '">' + t + '</button>').join('');
+const LEVE = {agua: () => [['bebi', 'Bebi ' + ml(copoMl())], ['depois', 'Depois']], frase: () => [['ok', '']], citacao: () => [['ler', 'Ler'], ['ok', '']]};
+const botoesFaixa = a => LEVE[a.tipo]().map(([v, t], i) => '<button class="bt' + (t ? i ? ' txt' : ' leve' : ' txt so') + '" data-a="faixa" data-v="' + v + '"' + (t ? '>' + t : ' aria-label="Fechar">' + ico('fecha')) + '</button>').join('');
+const medirFaixa = () => { const d = document.documentElement.style, e = $('#faixa'); d.setProperty('--fx', e.hidden ? '0px' : e.offsetHeight + 8 + 'px'); d.setProperty('--topo', $('.topo').offsetHeight + 'px'); }; // a página abre espaço: a faixa não cobre nada
 function mostrarFaixa(a) {
-  const e = $('#faixa'), dentro = e.contains(document.activeElement); faixa = a; e.hidden = !a; if (!a) { e.textContent = ''; if (dentro) $('#main').focus({preventScroll: true}); return pintarPip(true); }
+  const e = $('#faixa'), dentro = e.contains(document.activeElement); faixa = a; e.hidden = !a; if (!a) { e.textContent = ''; medirFaixa(); if (dentro) $('#main').focus({preventScroll: true}); return pintarPip(true); }
   if (a.tipo !== 'citacao' && document.hidden) { apitar(); windows(a.texto); } // com a tela à vista, em silêncio
-  const L = a.texto.split('\n'); e.innerHTML = '<div>' + (a.titulo ? '<small>' + esc(a.titulo) + '</small>' : '') + '<p>' + esc(L[0]) + '</p>' + (L[1] ? '<small>' + esc(L[1]) + '</small>' : '') + '</div><span>' + botoesFaixa(a) + '</span>'; pintarPip(true);
+  const L = a.texto.split('\n'); e.innerHTML = '<div>' + (a.titulo ? '<small>' + esc(a.titulo) + '</small>' : '') + '<p>' + esc(L[0]) + '</p>' + (L[1] ? '<small>' + esc(L[1]) + '</small>' : '') + '</div><span>' + botoesFaixa(a) + '</span>'; medirFaixa(); pintarPip(true);
 }
 function responderFaixa(v) {
   const a = faixa; if (!a) return; folga = Date.now() + 3e5; if (v === 'bebi') return beber(1);
@@ -857,12 +867,13 @@ async function ocupar(b, espera, acao, pronto) { // o botão conta o que está a
   if (!b) return acao(); if (b.getAttribute('aria-busy') === 'true') return; const t = b.textContent, l = b.offsetWidth; b.style.minWidth = l + 'px'; b.setAttribute('aria-busy', 'true'); b.textContent = espera;
   try { await acao(); b.textContent = pronto || t; } catch (e) { b.textContent = t; throw e; } finally { b.removeAttribute('aria-busy'); if (pronto) setTimeout(() => { b.textContent = t; }, 2000); }
 }
+const caberNav = () => { const n = $('#nav'), pior = () => Math.min(1, ...[...n.querySelectorAll('span')].map(s => (s.parentNode.clientWidth - 2) / s.scrollWidth)); n.style.removeProperty('--nl'); const p = pior(); if (p < 1) n.style.setProperty('--nl', Math.floor(13 * p * 10) / 10 + 'px'); }; // letra grande no aparelho: o nome diminui até caber
 function desenhar(saiu) { // redesenhar não pode tirar o foco do lugar, apagar o que se digita nem rolar os filtros
   if (!pronto) return; pintarTema();
   const at = document.activeElement, dentro = at && at.dataset.a && at.closest('main,nav'), li = dentro && at.closest('li'), viz = li && (li.nextElementSibling || li.previousElementSibling), vizId = viz && viz.querySelector('.it').dataset.id;
   const q = dentro && !(saiu === true && at.dataset.a === 'feito') && '[data-a="' + at.dataset.a + '"]' + ['v', 'id'].map(k => at.dataset[k] ? '[data-' + k + '="' + CSS.escape(at.dataset[k]) + '"]' : '').join('');
   const livre = $('#livre input'), digitado = livre && livre.value, rol = $('.filtros') ? $('.filtros').scrollLeft : 0;
-  const antes = Object.assign(cena(), {aba: $('#main').dataset.aba || aba}); $('#main').dataset.aba = aba; $('#main').innerHTML = TELAS[aba](); mover(antes); $('#nav').innerHTML = NAV.map(n => '<button data-a="aba" data-v="' + n[0] + '"' + (n[0] === aba ? ' aria-current="page"' : '') + (n[0] === 'timer' ? ' aria-label="' + nomeTimer() + '"' : '') + '><svg viewBox="0 0 24 24" aria-hidden="true">' + n[2] + '</svg>' + (n[0] === 'timer' ? '<span id="tnav">' + rotTimer() + '</span>' : n[1]) + '</button>').join('');
+  const antes = Object.assign(cena(), {aba: $('#main').dataset.aba || aba}); $('#main').dataset.aba = aba; $('#main').innerHTML = TELAS[aba](); mover(antes); $('#nav').innerHTML = NAV.map(n => '<button data-a="aba" data-v="' + n[0] + '"' + (n[0] === aba ? ' aria-current="page"' : '') + (n[0] === 'timer' ? ' aria-label="' + nomeTimer() + '"' : '') + '><svg viewBox="0 0 24 24" aria-hidden="true">' + n[2] + '</svg>' + (n[0] === 'timer' ? '<span id="tnav">' + rotTimer() + '</span>' : '<span>' + n[1] + '</span>') + '</button>').join(''); caberNav();
   aba === 'ajustes' ? $('#engre').setAttribute('aria-current', 'page') : $('#engre').removeAttribute('aria-current');
   const novo = $('#livre input'), filtros = $('.filtros'); if (filtros) filtros.scrollLeft = rol;
   if (livre && novo) { novo.value = digitado; if (at === livre) novo.focus({preventScroll: true}); }
@@ -948,13 +959,14 @@ const ACOES = {
   ir: b => { porCfg('pausa', ''); usarChapeu(b.dataset.v, true); mudou(); },
   vertudo: () => { porCfg('pausa', ''); usarChapeu(jcfg('chapeu', {}).nome, false); mudou(); },
   travei: () => fecharFolha() || abrir('<h2 id="dlgt">Nenhum problema é maior que você.</h2><p>Solta o ar devagar. Não precisa resolver tudo agora, só o próximo pedacinho.</p><label class="f">Qual é o menor passo possível?<input name="p" maxlength="200" placeholder="Ex.: abrir o arquivo" autofocus></label><div class="pe"><button class="bt forte">Fazer por 2 minutos</button><button type="button" class="bt leve" data-a="fechar">Fechar</button></div>', r => comecar(2, r.p.trim())),
-  resp: b => responder(b.dataset.v), faixa: b => responderFaixa(b.dataset.v), pip: abrirPip, testar: () => { ligarSom(); avisar({tipo: 'frase', peso: 9, chave: 't', texto: 'Está funcionando. É assim que eu vou te chamar.'}); },
+  resp: b => responder(b.dataset.v), faixa: b => responderFaixa(b.dataset.v), pip: abrirPip, testar: () => { ligarSom(); avisar({tipo: 'teste', peso: 9, chave: 't', texto: 'Está funcionando. É assim que eu vou te chamar.'}); },
   permitir: () => Notification.requestPermission().then(p => { desenhar(); toast(p === 'granted' ? 'Avisos do sistema ligados.' : 'O navegador não liberou. Os avisos na tela continuam funcionando.'); }),
   ics: () => baixar('todoholic-avisos.ics', ics(), 'text/calendar'), exportar: () => baixar('todoholic-copia-' + hoje() + '.json', JSON.stringify(D), 'application/json'), importar: () => $('#arq').click()
 };
 function clique(e) { ligarSom(); const b = e.target.closest('[data-a]'); if (b && ACOES[b.dataset.a]) ACOES[b.dataset.a](b); }
 document.addEventListener('click', clique);
-document.addEventListener('keydown', e => { ligarSom(); if (e.key === 'Tab' && alerta) { const B = [...$('#alerta').querySelectorAll('button')], i = B.indexOf(document.activeElement); e.preventDefault(); (B[i + (e.shiftKey ? -1 : 1)] || B[e.shiftKey ? B.length - 1 : 0]).focus(); } });
+addEventListener('resize', () => { medirFaixa(); caberNav(); });
+document.addEventListener('keydown', e => { ligarSom(); if (e.key === 'Escape' && faixa && $('#faixa').contains(document.activeElement)) return responderFaixa(faixa.tipo === 'agua' ? 'depois' : 'ok'); if (e.key === 'Tab' && alerta) { const B = [...$('#alerta').querySelectorAll('button')], i = B.indexOf(document.activeElement); e.preventDefault(); (B[i + (e.shiftKey ? -1 : 1)] || B[e.shiftKey ? B.length - 1 : 0]).focus(); } });
 document.addEventListener('change', e => { if (e.target.dataset.fora) return FORA[e.target.dataset.fora](e.target); const f = e.target.closest('#ajustes'); if (f && e.target.id !== 'arq') return salvarAjustes(f, e.target); if (e.target.id === 'arq' && e.target.files[0]) { e.target.files[0].text().then(importar); e.target.value = ''; } });
 function salvarAjustes(f, alvo) { // um campo vazio ou errado não pode segurar os outros
   const r = Object.fromEntries(new FormData(f)), muda = (k, v) => { if (cfg(k) !== v) porCfg(k, v); }, vale = k => f.elements[k].validity.valid;
@@ -1002,7 +1014,7 @@ function entender(txt, agora = new Date()) {
 /* ---------- abertura e apresentação ---------- */
 const naCapa = v => ['.topo', '#main', '#nav', '#som'].forEach(x => { $(x).inert = v; });
 function fecharCapa() {
-  const c = $('#capa'); if (c.hidden || c.classList.contains('sai')) return; c.classList.add('sai'); naCapa(false); entrou = Date.now(); localStorage.setItem('todoholic-inicio', String(entrou));
+  const c = $('#capa'); if (c.hidden || c.classList.contains('sai')) return; c.classList.add('sai'); naCapa(false); entrou = Date.now(); try { localStorage.setItem('todoholic-inicio', String(entrou)); } catch (e) {}
   setTimeout(() => { c.hidden = true; c.className = ''; $('#fala').innerHTML = ''; bater(); }, 350);
 }
 function abertura() { // primeira vez: apresentação; depois: um cumprimento que some sozinho (ou no toque)
@@ -1052,7 +1064,8 @@ async function passeConta() { // o passe curto vence; renova uma aba por vez
   if (CONTA.exp > Date.now() + 6e4) return CONTA.at; return navigator.locks ? navigator.locks.request('todoholic-conta', renova) : renova();
 }
 let falhasConta = 0;
-const pintarEstado = () => { const v = CONTA && CONTA.velha; $('#estado').textContent = v ? 'Entre de novo em Ajustes para guardar na conta.' : falhasConta > 2 ? 'Guardado aqui. A conta não respondeu ainda.' : ''; if (aba === 'ajustes' && $('#conta [role=status]')) $('#conta [role=status]').textContent = estadoConta || 'Só você vê o que está aqui quando usa o app.'; };
+const recusadas = new Set(), avisoRecusa = () => recusadas.size ? (recusadas.size > 1 ? recusadas.size + ' coisas não couberam' : 'Uma coisa não coube') + ' na conta. Fica só neste aparelho.' : '';
+const pintarEstado = () => { const v = CONTA && CONTA.velha; $('#estado').textContent = cheio ? cheio + (CONTA && !v && !falhasConta ? ' Guardando na conta.' : ' Baixe uma cópia em Ajustes.') : v ? 'Entre de novo em Ajustes para guardar na conta.' : falhasConta > 2 ? 'Guardado aqui. A conta não respondeu ainda.' : ''; if (aba === 'ajustes' && $('#conta [role=status]')) $('#conta [role=status]').textContent = estadoConta || avisoRecusa() || 'Só você vê o que está aqui quando usa o app.'; };
 function sincConta() { // mesma regra do Google: compara linha a linha e a mais nova vence
   if (CONTA && CONTA.velha) { estadoConta = 'Entre de novo para continuar guardando na conta.'; if (pronto) pintarEstado(); } if (!CONTA || CONTA.velha || !pronto) return Promise.resolve(); if (indoConta) { denovoConta = true; return indoConta; }
   return indoConta = (async () => {
@@ -1060,12 +1073,12 @@ function sincConta() { // mesma regra do Google: compara linha a linha e a mais 
       const passe = await passeConta(), novas = []; let mudou = false, maior = desdeConta;
       for (let i = 0; ; i += 1000) {
         const L = await nuvem('GET', '/rest/v1/linhas?select=tabela,id,dados,mudou&order=mudou,tabela,id&limit=1000&offset=' + i + (desdeConta ? '&mudou=gte.' + encodeURIComponent(new Date(Date.parse(desdeConta) - 1e4).toISOString()) : ''), null, passe);
-        L.forEach(x => { naConta.set(x.tabela + x.id, x.dados.atualizado); if (x.mudou > maior) maior = x.mudou; const v = D[x.tabela].find(y => y.id === x.id); if (!v || x.dados.atualizado > String(v.atualizado)) { juntar(D, x.tabela, x.dados); novas.push(x); mudou = true; } });
+        L.forEach(x => { if (x.mudou > maior) maior = x.mudou; if (!x.dados || !D[x.tabela] || !inteira(x.tabela, x.dados)) return; naConta.set(x.tabela + x.id, x.dados.atualizado); const v = D[x.tabela].find(y => y.id === x.id); if (!v || x.dados.atualizado > String(v.atualizado)) { juntar(D, x.tabela, x.dados); novas.push(x); mudou = true; } });
         if (L.length < 1000) break;
       }
-      desdeConta = maior; if (mudou) { const g = JSON.parse(localStorage.getItem(CHAVE) || 'null') || VAZIO(); novas.forEach(x => juntar(g, x.tabela, x.dados)); localStorage.setItem(CHAVE, JSON.stringify(g)); } // lido só agora: o que se escreveu durante a espera não some
+      desdeConta = maior; if (mudou) { const g = JSON.parse(localStorage.getItem(CHAVE) || 'null') || VAZIO(); novas.forEach(x => juntar(g, x.tabela, x.dados)); try { gravar(g); } catch (e) {} } // lido só agora: o que se escreveu durante a espera não some
       const ops = []; ['Itens', 'Agua', 'Config'].forEach(t => D[t].forEach(x => { if (String(x.atualizado) > (naConta.get(t + x.id) || '')) ops.push({tabela: t, id: String(x.id), dados: Object.assign({}, x)}); }));
-      const manda = async P => { try { await nuvem('POST', '/rest/v1/linhas?on_conflict=dono,tabela,id', P, passe, {Prefer: 'resolution=merge-duplicates,return=minimal'}); } catch (e) { if (e.status !== 400) throw e; if (P.length > 1) { const m = P.length >> 1; await manda(P.slice(0, m)); return manda(P.slice(m)); } } P.forEach(o => naConta.set(o.tabela + o.id, o.dados.atualizado)); }; // uma linha recusada não segura as outras
+      const manda = async P => { try { await nuvem('POST', '/rest/v1/linhas?on_conflict=dono,tabela,id', P, passe, {Prefer: 'resolution=merge-duplicates,return=minimal'}); } catch (e) { if (e.status !== 400 && e.status !== 413) throw e; if (P.length > 1) { const m = P.length >> 1; await manda(P.slice(0, m)); return manda(P.slice(m)); } recusadas.add(P[0].tabela + P[0].id); return naConta.set(P[0].tabela + P[0].id, P[0].dados.atualizado); } P.forEach(o => { recusadas.delete(o.tabela + o.id); naConta.set(o.tabela + o.id, o.dados.atualizado); }); }; // uma linha recusada não segura as outras
       for (let i = 0; i < ops.length; i += 500) await manda(ops.slice(i, i + 500));
       estadoConta = ''; falhasConta = 0; if (mudou) { versao++; virarDia(); atualizar(); if (NATIVO) agendarLembretes(); }
     } catch (e) { estadoConta = CONTA && CONTA.velha ? 'Entre de novo para continuar guardando na conta.' : 'Sem conexão com a conta. Tento de novo sozinho.'; falhasConta++; }
@@ -1080,7 +1093,7 @@ async function entrarConta(s, levar, nova) {
   const k = 'todoholic-dados-' + s.id;
   if (!levar) await limparAparelho();
   else { const g = JSON.parse(localStorage.getItem(k) || 'null') || VAZIO(), a = JSON.parse(localStorage.getItem('todoholic-dados') || 'null') || VAZIO(); Object.keys(g).forEach(t => (a[t] || []).forEach(x => juntar(g, t, x))); localStorage.setItem(k, JSON.stringify(g)); localStorage.removeItem('todoholic-dados'); }
-  guardar('conta', s); guardar('levar', null); if (nova) sessionStorage.setItem('todoholic-passo', '1'); else localStorage.setItem('todoholic-inicio', String(Date.now())); location.reload();
+  localStorage.setItem('todoholic-conta', JSON.stringify(s)); guardar('levar', null); if (nova) sessionStorage.setItem('todoholic-passo', '1'); else localStorage.setItem('todoholic-inicio', String(Date.now())); location.reload();
 }
 async function sairConta(jaApagou) {
   const s = CONTA, k = CHAVE; if (!jaApagou && s && !s.velha) nuvem('POST', '/auth/v1/logout?scope=local', null, s.at).catch(() => {});
@@ -1093,9 +1106,9 @@ function telaConta(modo) {
   const antes = $('#fala [name=email]') && $('#fala [name=email]').value || '';
   c.hidden = false; c.className = ''; c.onclick = null; naCapa(true); f.className = 'fala vidro porta';
   f.innerHTML = '<h2 tabindex="-1">' + T[0] + '</h2><form novalidate>' + (modo === 'nova' ? '' : '<label class="f">E-mail<input name="email" type="email" inputmode="email" maxlength="200" autocomplete="username" autocapitalize="off" spellcheck="false" aria-describedby="erroconta"></label>') + (modo === 'esqueci' ? '' : senha('senha', modo === 'entrar' ? 'Senha' : 'Senha, com 8 ou mais letras e números', modo === 'entrar' ? 'current-password' : 'new-password'))
-    + (levar ? '<label class="liga"><span>Levar para a conta o que já está neste aparelho</span><input type="checkbox" name="levar"' + (modo === 'criar' || lido('levar', '') ? ' checked' : '') + '></label>' : '') + (modo === 'criar' ? '<p class="nota aviso">Guarde a senha no celular. Ainda não dá para recuperar por e-mail.</p>' : '') + '<p class="nota erro" id="erroconta" role="alert"></p><div class="acoes"><button class="bt forte">' + T[1] + '</button>'
+    + (levar ? '<label class="liga"><span>Levar para a conta o que já está neste aparelho</span><input type="checkbox" name="levar"' + (modo === 'criar' || lido('levar', '') ? ' checked' : '') + '></label><p class="nota aviso" id="ficou"' + (modo === 'criar' || lido('levar', '') ? ' hidden' : '') + '>O que está aqui não vai aparecer na conta. Volta quando você sair dela.</p>' : '') + (modo === 'criar' ? '<p class="nota aviso">Guarde a senha no celular. Ainda não dá para recuperar por e-mail.</p>' : '') + '<p class="nota erro" id="erroconta" role="alert"></p><div class="acoes"><button class="bt forte">' + T[1] + '</button>'
     + (modo === 'entrar' ? '<button type="button" class="bt txt" data-ir="esqueci">Esqueci a senha</button>' : '') + (modo === 'nova' ? '' : '<button type="button" class="bt txt" data-ir="' + (modo === 'entrar' ? 'criar">Ainda não tenho conta' : 'entrar">Já tenho conta') + '</button><button type="button" class="bt txt" data-ir="voltar">Voltar</button>') + '</div></form>';
-  const F = f.querySelector('form'), E = F.elements, erro = $('#erroconta'), pe = f.querySelector('.acoes'), junto = (e, m) => { e.closest('.f').after(erro); erro.classList.add('junto'); tremer(e, m, erro); }; if (E.email) E.email.value = antes; f.onchange = null; (E.email || E.senha).focus({preventScroll: true});
+  const F = f.querySelector('form'), E = F.elements, erro = $('#erroconta'), pe = f.querySelector('.acoes'), junto = (e, m) => { e.closest('.f').after(erro); erro.classList.add('junto'); tremer(e, m, erro); }; if (E.email) E.email.value = antes; f.onchange = e => { if (e.target.name === 'levar') $('#ficou').hidden = e.target.checked; }; (E.email || E.senha).focus({preventScroll: true});
   f.onclick = e => {
     const v = e.target.closest('[data-ver]'); if (v) { const m = E.senha.type === 'password'; E.senha.type = m ? 'text' : 'password'; v.textContent = m ? 'Esconder' : 'Mostrar'; v.setAttribute('aria-pressed', m); return; }
     const b = e.target.closest('[data-ir]'); if (!b) return; if (b.dataset.ir !== 'voltar') return telaConta(b.dataset.ir); if (+localStorage.getItem('todoholic-inicio')) fecharCapa(); else apresentar(0);
@@ -1110,7 +1123,7 @@ function telaConta(modo) {
       if (modo === 'esqueci') { await nuvem('POST', '/auth/v1/recover?redirect_to=' + encodeURIComponent(PAGINA), {email}); return recado('Confira o seu e-mail', 'Se existe uma conta com ' + email + ', mandei um link para trocar a senha.'); }
       await nuvem('PUT', '/auth/v1/user', {password: s}, passeNova); passeNova = ''; recado('Senha trocada', 'Agora entre com a senha nova.');
     }); } catch (x) {
-      erro.textContent = !x.status ? 'Sem conexão. Tente de novo.' : x.status === 429 ? 'Muitas tentativas. Espere um pouco e tente de novo.' : x.cod === 'email_not_confirmed' ? 'Falta confirmar. Toque no link que mandei para o seu e-mail.' : x.cod === 'email_address_not_authorized' ? 'Ainda não consigo mandar e-mail para esse endereço.' : x.cod === 'weak_password' ? 'Essa senha é fácil de adivinhar. Escolha outra.' : x.cod === 'same_password' ? 'Essa já é a sua senha. Escolha outra.' : x.cod === 'user_already_exists' ? 'Esse e-mail já tem conta. Toque em Já tenho conta.' : modo === 'entrar' && x.status < 500 ? 'E-mail ou senha não conferem.' : modo === 'nova' && x.status < 500 ? 'Este link venceu. Peça outro em Esqueci a senha.' : 'Não consegui agora. Tente daqui a pouco.';
+      erro.textContent = x.name === 'QuotaExceededError' ? 'Este aparelho está sem espaço. Libere um pouco e tente de novo.' : !x.status ? 'Sem conexão. Tente de novo.' : x.status === 429 ? 'Muitas tentativas. Espere um pouco e tente de novo.' : x.cod === 'email_not_confirmed' ? 'Falta confirmar. Toque no link que mandei para o seu e-mail.' : x.cod === 'email_address_not_authorized' ? 'Ainda não consigo mandar e-mail para esse endereço.' : x.cod === 'weak_password' ? 'Essa senha é fácil de adivinhar. Escolha outra.' : x.cod === 'same_password' ? 'Essa já é a sua senha. Escolha outra.' : x.cod === 'user_already_exists' ? 'Esse e-mail já tem conta. Toque em Já tenho conta.' : modo === 'entrar' && x.status < 500 ? 'E-mail ou senha não conferem.' : modo === 'nova' && x.status < 500 ? 'Este link venceu. Peça outro em Esqueci a senha.' : 'Não consegui agora. Tente daqui a pouco.';
     }
   };
 }
@@ -1118,7 +1131,7 @@ function recado(t, x) { const f = $('#fala'); $('#capa').hidden = false; $('#cap
 function cartaoConta() {
   if (!temConta()) return ''; const h = '<section class="ajuste mold" id="conta"><h2>Conta</h2>';
   if (!CONTA) return h + '<p class="nota">Com uma conta, as suas coisas aparecem em qualquer aparelho em que você entrar.</p><div class="acoes"><button type="button" class="bt forte" data-a="telaconta" data-v="entrar">Fazer login</button><button type="button" class="bt leve" data-a="telaconta" data-v="criar">Inscrever-se</button></div></section>';
-  return h + '<p>' + esc(CONTA.email) + '</p><p class="nota" role="status">' + (estadoConta || 'Só você vê o que está aqui quando usa o app.') + '</p><div class="acoes">' + (CONTA.velha ? '<button type="button" class="bt forte" data-a="telaconta" data-v="entrar">Entrar de novo</button>' : '') + '<button type="button" class="bt leve" data-a="sairconta">Sair da conta</button><button type="button" class="bt txt" data-a="apagarconta">Apagar a conta</button></div></section>';
+  return h + '<p>' + esc(CONTA.email) + '</p><p class="nota" role="status">' + (estadoConta || avisoRecusa() || 'Só você vê o que está aqui quando usa o app.') + '</p><div class="acoes">' + (CONTA.velha ? '<button type="button" class="bt forte" data-a="telaconta" data-v="entrar">Entrar de novo</button>' : '') + '<button type="button" class="bt leve" data-a="sairconta">Sair da conta</button><button type="button" class="bt txt" data-a="apagarconta">Apagar a conta</button></div></section>';
 }
 function voltaConta() { // links do e-mail: nunca entram sozinhos, para ninguém cair na conta de outra pessoa
   if (!temConta() || !/[#&](access_token|error_code|error)=/.test(location.hash)) return false; const p = new URLSearchParams(location.hash.slice(1)); history.replaceState(null, '', location.pathname);
@@ -1147,7 +1160,7 @@ function sincronizar() {
         la.forEach(x => { const v = D[t].find(y => y.id === x.id); if (!v || String(x.atualizado) > String(v.atualizado)) { juntar(D, t, x); juntar(g, t, x); mudou = true; } });
         D[t].forEach(x => { const v = la.get(x.id); if (!v || String(x.atualizado) > String(v.atualizado)) ops.push({t, r: x}); });
       });
-      if (mudou) localStorage.setItem(CHAVE, JSON.stringify(g));
+      if (mudou) try { gravar(g); } catch (e) {}
       for (let i = 0; i < ops.length; i += 500) await api('salvar', {ops: ops.slice(i, i + 500)});
       if (!NATIVO && JSON.stringify(r.celular || []) !== JSON.stringify(CEL)) { CEL = r.celular || []; guardar('celular', CEL); mudou = true; }
       if (r.planilha) URLP = r.planilha; estadoLig = '';
@@ -1228,7 +1241,7 @@ async function ligarLembretes() {
 /* cartão em Ajustes: mostra só o próximo passo de cada aparelho */
 function cartaoAparelho() {
   if (REAL) return ''; const b = (a, t, c = 'leve') => '<div class="acoes"><button type="button" class="bt ' + c + '" data-a="' + a + '">' + t + '</button></div>', n = t => '<p class="nota">' + t + '</p>', s = (a, t, v) => '<label class="liga"><span>' + t + '</span><input type="checkbox" data-fora="' + a + '"' + (v ? ' checked' : '') + '></label>';
-  let h = cartaoConta();
+  let h = (novaVersao ? '<section class="ajuste mold" id="versaonova"><h2>Tem versão nova</h2>' + n('Baixe e abra o arquivo. O que você anotou continua aqui.') + b('baixarapp', 'Baixar', 'forte') + '</section>' : '') + cartaoConta();
   if (NATIVO) h += '<section class="ajuste mold"><h2>Este celular</h2>' + s('lembretes', 'Lembrar com o app fechado', APA.lembretes) + s('agenda', 'Mostrar a agenda do celular', APA.agenda) + (LIG && APA.agenda ? s('agendaPc', 'Ver essa agenda no computador', APA.agendaPc) : '') + n('A agenda é só leitura: o app não muda nada nela.') + '</section>';
   if (SITE) { const ok = window.Notification && Notification.permission === 'granted';
     h += '<section class="ajuste mold" id="avisos"><h2>Avisos</h2>' + (APPLE && !NA_TELA ? n('No iPhone, os avisos só funcionam com o app na Tela de Início. No Safari: Compartilhar, depois Adicionar à Tela de Início.')
@@ -1255,11 +1268,16 @@ const FORA = {
 };
 Object.assign(ACOES, {ircentral: () => { aba = 'ajustes'; desenhar(); $('#codigo').focus(); }, iravisos: () => { aba = 'ajustes'; desenhar(); scrollTo(0, $('#avisos').getBoundingClientRect().top + scrollY - 84); $('#avisos').tabIndex = -1; $('#avisos').focus({preventScroll: true}); }, telaconta: b => telaConta(b.dataset.v),
   sairconta: async b => {
-    let certo = false; await ocupar(b, 'Conferindo…', () => Promise.race([sincConta().then(() => { certo = !estadoConta && !CONTA.velha; }), new Promise(ok => setTimeout(ok, 5000))]));
-    abrir('<h2 id="dlgt" tabindex="-1" autofocus>Sair da conta?</h2><p>' + (certo ? 'Está tudo guardado na conta. Este aparelho fica limpo.' : 'Pode ter coisa que ainda não subiu para a conta. Baixe uma cópia antes: ao sair, este aparelho fica limpo.') + '</p>' + (certo ? '' : '<button type="button" class="bt forte" data-a="exportar">Baixar uma cópia</button>') + '<div class="acoes pe"><button class="bt ' + (certo ? 'forte' : 'leve') + '">' + (certo ? 'Sair' : 'Sair mesmo assim') + '</button><button type="button" class="bt leve" data-a="fechar">Cancelar</button></div>', () => { sairConta(); }); },
+    let certo = false; await ocupar(b, 'Conferindo…', () => Promise.race([sincConta().then(() => { certo = !estadoConta && !CONTA.velha && !recusadas.size; }), new Promise(ok => setTimeout(ok, 5000))]));
+    abrir('<h2 id="dlgt" tabindex="-1" autofocus>Sair da conta?</h2><p>' + (certo ? 'Está tudo guardado na conta. Este aparelho fica limpo.' : recusadas.size ? (recusadas.size > 1 ? recusadas.size + ' coisas não couberam' : 'Uma coisa não coube') + ' na conta. Baixe uma cópia antes: ao sair, este aparelho fica limpo.' : 'Pode ter coisa que ainda não subiu para a conta. Baixe uma cópia antes: ao sair, este aparelho fica limpo.') + '</p>' + (certo ? '' : '<button type="button" class="bt forte" data-a="exportar">Baixar uma cópia</button>') + '<div class="acoes pe"><button class="bt ' + (certo ? 'forte' : 'leve') + '">' + (certo ? 'Sair' : 'Sair mesmo assim') + '</button><button type="button" class="bt leve" data-a="fechar">Cancelar</button></div>', () => { sairConta(); }); },
   apagarconta: () => abrir('<h2 id="dlgt" tabindex="-1" autofocus>Apagar a conta?</h2><p>Tudo o que está nela some de todos os aparelhos. Não dá para desfazer.</p><label class="f">Escreva APAGAR<input name="ok" autocomplete="off" autocapitalize="characters"></label><div class="acoes pe"><button class="bt forte">Apagar</button><button type="button" class="bt leve" data-a="fechar">Cancelar</button></div>', r => { if (r.ok.trim().toUpperCase() !== 'APAGAR') return tremer($('#dlg [name=ok]'), 'Escreva APAGAR para confirmar.'), false; passeConta().then(p => nuvem('POST', '/rest/v1/rpc/apagar_conta', {}, p)).then(() => sairConta(true)).catch(() => toast('Não consegui apagar agora. Nada mudou.')); }),
-  apresentar: () => apresentar(0), ligar: () => pedirLigacao($('#codigo').value), desligar: desligarAparelho, testarPush: b => ocupar(b, 'Mandando…', () => api('testar'), 'Mandei. Feche o app').catch(() => toast('Não consegui falar com o Google.'))});
+  baixarapp: () => irPara(PAGINA + 'to-do-holic.apk'), apresentar: () => apresentar(0), ligar: () => pedirLigacao($('#codigo').value), desligar: desligarAparelho, testarPush: b => ocupar(b, 'Mandando…', () => api('testar'), 'Mandei. Feche o app').catch(() => toast('Não consegui falar com o Google.'))});
 
+let novaVersao = 0; // só no Android: o site se atualiza sozinho, o app instalado por arquivo não
+async function verVersao() {
+  if (!NATIVO || PLAT !== 'android') return; const v = lido('versao', {}); if (Date.now() - (v.vi || 0) > 864e5) try { const n = +(await (await fetch(PAGINA + 'versao.json', {cache: 'no-store'})).json()).apk; if (n > 0) guardar('versao', Object.assign(v, {vi: Date.now(), n})); } catch (e) {} // sem internet, vê amanhã
+  if (!(v.n > VERSAO)) return; novaVersao = v.n; if (v.disse !== v.n) { guardar('versao', Object.assign(v, {disse: v.n})); toast('Tem versão nova do app.', 'Baixar', ACOES.baixarapp); } if (aba === 'ajustes') atualizarAjustes();
+}
 function comecarFora() {
   if (SITE) {
     navigator.serviceWorker.register('sw.js').then(() => { guardarNoSw(); if (LIG && APA.push && Notification.permission === 'granted') assinarPush().catch(() => {}); }).catch(() => {});
@@ -1270,7 +1288,7 @@ function comecarFora() {
   if (NATIVO) {
     nat('LocalNotifications', 'registerActionTypes', {types: [{id: 'agua', actions: [{id: 'bebi', title: 'Bebi'}]}]}).catch(() => {});
     Capacitor.addListener('LocalNotifications', 'localNotificationActionPerformed', e => { if (e.actionId === 'bebi') beber(1); });
-    lerAgenda(); agendarLembretes();
+    lerAgenda(); agendarLembretes(); verVersao();
   }
   if (SITE && /[?&]state=/.test(location.search)) { const u = location.href; history.replaceState(null, '', location.pathname); voltarDoSpotify(u); }
   if (NATIVO) { const volta = e => { if (e && String(e.url).startsWith(voltaSpo())) voltarDoSpotify(e.url); }; Capacitor.addListener('App', 'appUrlOpen', volta); nat('App', 'getLaunchUrl').then(volta).catch(() => {}); }
