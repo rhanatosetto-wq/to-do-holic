@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#0B0B0C">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' fill='none' stroke-width='26'%3E%3Ccircle cx='50' cy='50' r='34' stroke='%23fff'/%3E%3Ccircle cx='50' cy='50' r='34' stroke='%23FF6A13' stroke-dasharray='20 33.407' stroke-dashoffset='-16.7'/%3E%3C/svg%3E">
 <script>try { document.documentElement.dataset.c = localStorage.getItem('todoholic-cores') || 'ouro'; document.documentElement.dataset.t = localStorage.getItem('todoholic-claro') === '1' ? 'l' : 'd'; } catch (e) { Object.assign(document.documentElement.dataset, {c: 'ouro', t: 'd'}); }</script>
-<meta name="versao" content="202612311701">
+<meta name="versao" content="202612311709">
 <link rel="manifest" href="manifest.json"><link rel="icon" href="icones/icone-32.png"><link rel="apple-touch-icon" href="icones/icone-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="To Do Holic"><meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' blob:; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://*.scdn.co https://*.spotifycdn.com; connect-src 'self' https://jbuzkgpazspwekvzfqcv.supabase.co https://script.google.com https://script.googleusercontent.com https://accounts.spotify.com https://api.spotify.com; frame-src https://open.spotify.com; form-action 'none'; base-uri 'none'; object-src 'none'">
@@ -272,7 +272,7 @@ const REAL = typeof google !== 'undefined' && google.script && google.script.run
 const PIP = !REAL && 'documentPictureInPicture' in window;
 let CHAVE = 'todoholic-dados'; // com conta, cada pessoa tem a própria gaveta neste aparelho
 const NUVEM = /*conta:inicio*/{"url": "https://jbuzkgpazspwekvzfqcv.supabase.co", "chave": "sb_publishable_ylCfCFdHIBlgRLEDXC2Igg_OP_AHPN3"}/*conta:fim*/; // o montar.py preenche com conta/conta.json; a chave é a pública
-const VERSAO = 10; // o montar.py preenche com versao.txt
+const VERSAO = 11; // o montar.py preenche com versao.txt
 const PALETAS = /*paletas:inicio*/{ouro: 'Preto e dourado', jardim: 'Jardim', mocha: 'Mocha', marinho: 'Marinho e areia', rose: 'Rosé e champanhe', lavanda: 'Lavanda', grafite: 'Grafite e taupe', roxo: 'Roxo', floresta: 'Floresta', ceu: 'Céu e laranja', neon: 'Grafite e rosa neon', teal: 'Petróleo e laranja', poente: 'Pôr do sol', uva: 'Uva e mel', oliva: 'Oliva e dourado', azul: 'Azul de sempre'}/*paletas:fim*/; // vem do cores.py
 const PADRAO = {agua: '1', de: '07:00', ate: '20:00', cada: '60', meta: '8', frasesLigadas: '1', som: '1', tema: 'escuro', corManha: 'ouro', corTarde: 'ouro', corNoite: 'ouro', copo: '200', flip: '1', citLigadas: '1',
   frases: '[{"hora":"09:00","texto":"Nenhum problema é maior que você."},{"hora":"15:00","texto":"Um passo de cada vez. Você dá conta."}]'};
@@ -1209,6 +1209,11 @@ function telaConta(modo) {
     const v = e.target.closest('[data-ver]'); if (v) { const m = E.senha.type === 'password'; E.senha.type = m ? 'text' : 'password'; v.textContent = m ? 'Esconder' : 'Mostrar'; v.setAttribute('aria-pressed', m); return; }
     const b = e.target.closest('[data-ir]'); if (!b) return; if (b.dataset.ir !== 'voltar') return telaConta(b.dataset.ir); if (+localStorage.getItem('todoholic-inicio')) fecharCapa(); else apresentar(0);
   };
+  if (E.email) { // avisa ao passar para o próximo campo; num toque em botão, quem confere é o envio, para o botão não fugir do dedo
+    const MAU = 'Confira o e-mail.';
+    E.email.addEventListener('blur', e => { const v = E.email.value.trim(); if (!v || !e.relatedTarget || e.relatedTarget.tagName !== 'INPUT' || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) return; E.email.setAttribute('aria-invalid', 'true'); E.email.closest('.f').after(erro); erro.classList.add('junto'); erro.textContent = MAU; });
+    E.email.addEventListener('input', () => { E.email.removeAttribute('aria-invalid'); if (erro.textContent === MAU) erro.textContent = ''; });
+  }
   F.onsubmit = async e => {
     e.preventDefault(); erro.textContent = ''; erro.classList.remove('junto'); pe.before(erro); const email = E.email ? E.email.value.trim().toLowerCase() : '', s = E.senha ? E.senha.value : '', levo = !!(E.levar && E.levar.checked);
     if (E.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return junto(E.email, 'Confira o e-mail.');
